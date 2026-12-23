@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#0a0c10" />
+  <title>Station v3 — لوحة تتبع القرارات الـ 25</title>
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --panel: #121722;
+      --panel2: #192131;
+      --line: #263347;
+      --text: #f8fafc;
+      --dim: #94a3b8;
+      --cyan: #06b6d4;
+      --cyan-bright: #00f0ff;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #a855f7;
+      --gold: #ffd546;
+      --ink: #000000;
+      --ink-border: 2px solid #000000;
+      --shadow-sm: 2px 2px 0px #000000;
+      --shadow: 2px 2px 0px #000000;
+      --bevel: inset 1px 1px 0 rgba(56, 189, 248, 0.14);
+      --font-ar: 'SF Pro Arabic', 'Geeza Pro', 'Readex Pro', 'Cairo', 'Noto Sans Arabic', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+      --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    @media (min-width: 768px) {
+      :root {
+        --shadow: 4px 4px 0px #000000;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ar);
+      font-size: 15px;
+      line-height: 1.55;
+      letter-spacing: 0px !important;
+      font-style: normal;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .num-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 12px 48px;
+    }
+
+    /* HERO HEADER (Glacial Pulp Halftone) */
+    .hero {
+      position: relative;
+      background-color: var(--panel);
+      background-image: radial-gradient(rgba(6, 182, 212, 0.14) 1.2px, transparent 1.2px);
+      background-size: 12px 12px;
+      border: var(--ink-border);
+      box-shadow: var(--shadow), var(--bevel);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand-tag {
+      background: var(--cyan);
+      color: #000000;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 3px 8px;
+      border: 1.5px solid #000000;
+      box-shadow: var(--shadow-sm);
+      border-radius: 3px;
+    }
+
+    .sync-tag {
+      background: var(--panel2);
+      color: var(--dim);
+      font-size: 11px;
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.38;
+      color: var(--text);
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0 6px;
+    }
+
+    .progress-big {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--emerald);
+    }
+
+    .progress-sub {
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .seg-bar {
+      display: flex;
+      width: 100%;
+      height: 14px;
+      background: #05070a;
+      border: var(--ink-border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .seg-done { background: var(--emerald); }
+    .seg-prog { background: var(--cyan); }
+    .seg-red { background: var(--rose); }
+    .seg-pend { background: var(--amber); opacity: 0.72; }
+    .seg-kill { background: var(--violet); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-pill {
+      appearance: none;
+      width: 100%;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 8px 10px;
+      background: var(--panel2);
+      color: var(--text);
+      border: var(--ink-border);
+      box-shadow: var(--shadow-sm), var(--bevel);
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: var(--font-ar);
+      text-align: start;
+      transition: transform 80ms ease;
+    }
+
+    .kpi-pill:active {
+      transform: translate(1px, 1px);
+    }
+
+    .kpi-num {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .kpi-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dim);
+    }
+
+    .kpi-done { border-inline-start: 5px solid var(--emerald); }
+    .kpi-done .kpi-num { color: var(--emerald); }
+    .kpi-prog { border-inline-start: 5px solid var(--cyan); }
+    .kpi-prog .kpi-num { color: var(--cyan-bright); }
+    .kpi-pend { border-inline-start: 5px solid var(--amber); }
+    .kpi-pend .kpi-num { color: var(--amber); }
+    .kpi-red { border-inline-start: 5px solid var(--rose); }
+    .kpi-red .kpi-num { color: var(--rose); }
+
+    /* FOUNDER MANUAL CHECKLIST */
+    .fm-box {
+      background: #171219;
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow);
+      border-radius: 6px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .fm-summary {
+      list-style: none;
+      min-height: 48px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      background: rgba(255, 213, 70, 0.12);
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--gold);
+      user-select: none;
+    }
+
+    .fm-summary::-webkit-details-marker { display: none; }
+
+    .fm-list {
+      padding: 8px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fm-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      background: var(--panel);
+      border: 1.5px solid #000000;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .fm-check {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .fm-item.is-checked {
+      opacity: 0.6;
+      border-color: var(--emerald);
+    }
+
+    .fm-item.is-checked .fm-title {
+      text-decoration: line-through;
+    }
+
+    .fm-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .fm-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .fm-title {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .fm-urg {
+      background: var(--rose);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border: 1px solid #000;
+      border-radius: 3px;
+    }
+
+    .fm-detail {
+      margin: 0;
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.48;
+    }
+
+    /* STICKY FILTER DOCK */
+    .filter-dock {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 12, 16, 0.96);
+      backdrop-filter: blur(6px);
+      border: var(--ink-border);
+      border-color: var(--line);
+      box-shadow: 0 3px 0 #000000;
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .tab-row::-webkit-scrollbar { display: none; }
+
+    .f-tab, .t-chip, .util-btn {
+      appearance: none;
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 6px 12px;
+      font-family: var(--font-ar);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--panel2);
+      border: 2px solid #000000;
+      box-shadow: 2px 2px 0px #000000;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .f-tab.active {
+      background: var(--cyan);
+      color: #000000;
+      border-color: #000000;
+    }
+
+    .t-chip {
+      min-height: 44px;
+      font-size: 12px;
+      background: var(--panel);
+      color: var(--dim);
+    }
+
+    .t-chip.active {
+      background: var(--gold);
+      color: #000000;
+    }
+
+    .util-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+
+    .count-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dim);
+    }
+
+    .util-btn {
+      min-height: 44px;
+      font-size: 12px;
+      background: #1e293b;
+      color: var(--cyan-bright);
+      border-color: var(--cyan);
+    }
+
+    /* DECISION CARDS */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .d-card {
+      background: var(--panel);
+      border: var(--ink-border);
+      box-shadow: var(--shadow), var(--bevel);
+      border-radius: 6px;
+      padding: 12px;
+      border-inline-start-width: 5px;
+    }
+
+    .d-card.st-done { border-inline-start-color: var(--emerald); }
+    .d-card.st-prog { border-inline-start-color: var(--cyan); }
+    .d-card.st-pend { border-inline-start-color: var(--amber); }
+    .d-card.st-red { border-inline-start-color: var(--rose); }
+    .d-card.st-kill { border-inline-start-color: var(--violet); }
+
+    .d-card.is-hidden {
+      display: none !important;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .id-badge {
+      background: #05070a;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border: 1.5px solid var(--line);
+      border-radius: 4px;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border: 1.5px solid #000000;
+      border-radius: 4px;
+      box-shadow: 1px 1px 0 #000000;
+    }
+
+    .status-pill.st-done { background: var(--emerald); color: #000000; }
+    .status-pill.st-prog { background: var(--cyan); color: #000000; }
+    .status-pill.st-pend { background: var(--amber); color: #000000; }
+    .status-pill.st-red { background: var(--rose); color: #ffffff; }
+    .status-pill.st-kill { background: var(--violet); color: #ffffff; }
+
+    .tier-pill {
+      background: var(--panel2);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+
+    .impact-pill {
+      background: rgba(255, 213, 70, 0.16);
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.44;
+      color: var(--text);
+    }
+
+    .card-en {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--dim);
+      font-family: var(--font-mono);
+      line-height: 1.38;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .meta-chip {
+      font-size: 11px;
+      color: var(--dim);
+      background: #0d121c;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2px 7px;
+    }
+
+    .progress-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #0d121c;
+      border: 1.5px solid var(--line);
+      border-radius: 5px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+    }
+
+    .p-line {
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .p-tag {
+      font-weight: 900;
+    }
+
+    .p-done .p-tag { color: var(--emerald); }
+    .p-now .p-tag { color: var(--cyan-bright); }
+    .p-next .p-tag { color: var(--amber); }
+
+    .proof-bar {
+      font-size: 12px;
+      color: var(--dim);
+      padding: 6px 8px;
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px dashed var(--line);
+      border-radius: 4px;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .proof-k {
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* 3 EXPANDABLE DEEP BLOCKS PER CARD */
+    .deep-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .deep-box {
+      background: var(--panel2);
+      border: 1.5px solid #000000;
+      box-shadow: 2px 2px 0 #000000;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .deep-ck { border-inline-start: 4px solid var(--gold); }
+    .deep-ev { border-inline-start: 4px solid var(--cyan); }
+    .deep-ba { border-inline-start: 4px solid var(--emerald); }
+
+    .deep-sum {
+      list-style: none;
+      min-height: 44px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text);
+      user-select: none;
+    }
+
+    .deep-sum::-webkit-details-marker { display: none; }
+
+    .deep-box[open] .chev {
+      transform: rotate(180deg);
+    }
+
+    .chev {
+      transition: transform 120ms ease;
+      font-size: 14px;
+      color: var(--dim);
+    }
+
+    .deep-content {
+      padding: 0 11px 11px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #e2e8f0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 9px;
+    }
+
+    .ck-content p {
+      margin: 0;
+      color: #fef3c7;
+      font-weight: 600;
+    }
+
+    .ev-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ev-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 7px 9px;
+      background: #0d121c;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.48;
+    }
+
+    .ev-dot {
+      color: var(--cyan-bright);
+      font-weight: 900;
+    }
+
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .ba-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .ba-card {
+      border-radius: 5px;
+      padding: 9px 10px;
+      border: 2px solid;
+    }
+
+    .ba-card p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      line-height: 1.52;
+    }
+
+    .ba-label {
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .ba-before {
+      border-color: var(--rose);
+      background: rgba(244, 63, 94, 0.11);
+    }
+
+    .ba-before .ba-label { color: #fda4af; }
+
+    .ba-after {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.11);
+    }
+
+    .ba-after .ba-label { color: #6ee7b7; }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--panel);
+      border: 2px dashed var(--line);
+      border-radius: 6px;
+      color: var(--dim);
+      font-weight: 800;
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    .site-footer {
+      margin-top: 20px;
+      padding: 12px;
+      background: var(--panel);
+      border: 1.5px solid var(--line);
+      border-radius: 6px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--dim);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-label="ملخص التقدم">
+      <div class="hero-top">
+        <span class="brand-tag">⚡ STATION v3 · LIVE TRACKER</span>
+        <span class="sync-tag">آخر تحديث: <span class="num-ltr" dir="ltr">2026-12-23T07:15:00Z</span></span>
+      </div>
+      <h1>Station v3 — لوحة تتبع القرارات الـ 25</h1>
+      <div class="progress-header">
+        <div class="progress-big"><span class="num-ltr" dir="ltr">0 / 25</span> سالينا</div>
+        <div class="progress-sub"><span class="num-ltr" dir="ltr">0.0%</span> مكتمل · <span class="num-ltr" dir="ltr">9</span> خدامين</div>
+      </div>
+      <div class="seg-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="25">
+        <div class="seg-done" style="width: 0.0%"></div>
+        <div class="seg-prog" style="width: 36.0%"></div>
+        <div class="seg-red" style="width: 8.0%"></div>
+        <div class="seg-pend" style="width: 56.0%"></div>
+        <div class="seg-kill" style="width: 0.0%"></div>
+      </div>
+      <div class="kpi-grid">
+        <button type="button" class="kpi-pill kpi-done" data-jump-status="DONE">
+          <span class="kpi-num num-ltr" dir="ltr">0</span>
+          <span class="kpi-lbl">✅ سالينا</span>
+        </button>
+        <button type="button" class="kpi-pill kpi-prog" data-jump-status="IN_PROGRESS">
+          <span class="kpi-num num-ltr" dir="ltr">9</span>
+          <span class="kpi-lbl">⚡ خدامين عليه</span>
+        </button>
+        <button type="button" class="kpi-pill kpi-pend" data-jump-status="PENDING">
+          <span class="kpi-num num-ltr" dir="ltr">14</span>
+          <span class="kpi-lbl">⏳ باقي</span>
+        </button>
+        <button type="button" class="kpi-pill kpi-red" data-jump-status="RED_GATE">
+          <span class="kpi-num num-ltr" dir="ltr">2</span>
+          <span class="kpi-lbl">🚨 قرار أحمر</span>
+        </button>
+      </div>
+    </section>
+
+    <details class="fm-box" open>
+      <summary class="fm-summary">
+        <span>🎯 أشنو خاصك دير نتا دابا (Founder Manual Checklist · <span class="num-ltr" dir="ltr">5</span>)</span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="fm-list">
+        
+            <label class="fm-item" for="chk-FM-01">
+              <input type="checkbox" class="fm-check" id="chk-FM-01" data-fm-id="FM-01" />
+              <div class="fm-body">
+                <div class="fm-head">
+                  <span class="fm-title"><bdi dir="auto">1. طفي ManyChat على صفحة صوفيا (Sofía)</bdi></span>
+                  <span class="fm-urg">دابا قبل 14:00Z</span>
+                </div>
+                <p class="fm-detail"><bdi dir="auto">حبس ManyChat (full mode) على صفحة صوفيا باش ما يتصادمش مع التوقيف ديال الكومونتيرات قبل ما تصيفط الطعن لـ Meta.</bdi></p>
+              </div>
+            </label>
+            <label class="fm-item" for="chk-FM-02">
+              <input type="checkbox" class="fm-check" id="chk-FM-02" data-fm-id="FM-02" />
+              <div class="fm-body">
+                <div class="fm-head">
+                  <span class="fm-title"><bdi dir="auto">2. حيد يدوياً ريل M36 ديال صوفيا قبل 15:30Z</bdi></span>
+                  <span class="fm-urg">اليوم قبل 15:30Z</span>
+                </div>
+                <p class="fm-detail"><bdi dir="auto">بكليك إنساني مباشر فـ MBS (بلا أي سكريبت أوتوماتيك على P1!) حيد P1_M36_SOFIA_02 (فيه غير 9.2s ديال القرعة = خطر عقوبة 60%)، ومن بعد حيد M36 ديال كارلوس قبل غدا 16:30Z.</bdi></p>
+              </div>
+            </label>
+            <label class="fm-item" for="chk-FM-03">
+              <input type="checkbox" class="fm-check" id="chk-FM-03" data-fm-id="FM-03" />
+              <div class="fm-body">
+                <div class="fm-head">
+                  <span class="fm-title"><bdi dir="auto">3. برونشي تيليفون P1 فالضو (AC) وكابل USB</bdi></span>
+                  <span class="fm-urg">اليوم (10 ثواني)</span>
+                </div>
+                <p class="fm-detail"><bdi dir="auto">تيليفون P1 اللي كيجيب 97.6% من US Clicks دابا على 84% بلا شارجور وكابل USB محطوط فـ P4 (0 دولار). حول USB لـ P1 وبرونشيه فالضو.</bdi></p>
+              </div>
+            </label>
+            <label class="fm-item" for="chk-FM-04">
+              <input type="checkbox" class="fm-check" id="chk-FM-04" data-fm-id="FM-04" />
+              <div class="fm-body">
+                <div class="fm-head">
+                  <span class="fm-title"><bdi dir="auto">4. دير Sign in لـ Gmail Plugin باش يوصلك الإيميل أوتوماتيك</bdi></span>
+                  <span class="fm-urg">اليوم</span>
+                </div>
+                <p class="fm-detail"><bdi dir="auto">ملي كتسيني فـ Gmail Plugin، أي قرار كيوصل DONE من بعد الفيريفيكاسيون كيصيفط ليك إيميل خفيف بالبروف والليان ديال هاد التراكر.</bdi></p>
+              </div>
+            </label>
+            <label class="fm-item" for="chk-FM-05">
+              <input type="checkbox" class="fm-check" id="chk-FM-05" data-fm-id="FM-05" />
+              <div class="fm-body">
+                <div class="fm-head">
+                  <span class="fm-title"><bdi dir="auto">5. صيفط الطعن (Appeal) ديال Portfolio P1 من ورا 14:00Z</bdi></span>
+                  <span class="fm-urg">اليوم &gt;= 14:00Z</span>
+                </div>
+                <p class="fm-detail"><bdi dir="auto">ملي نكونو تأكدنا 100% باللي روبوت الكومونتيرات وManyChat طافيين تماماً، صيفط الطعن اليدوي ديال Meta على Portfolio P1.</bdi></p>
+              </div>
+            </label>
+      </div>
+    </details>
+
+    <nav class="filter-dock" aria-label="تصفية القرارات">
+      <div class="tab-row" role="tablist">
+        <button type="button" class="f-tab active" data-filter-status="ALL">الكل <span class="num-ltr" dir="ltr">(25)</span></button>
+        <button type="button" class="f-tab" data-filter-status="DONE">✅ سالينا <span class="num-ltr" dir="ltr">(0)</span></button>
+        <button type="button" class="f-tab" data-filter-status="IN_PROGRESS">⚡ خدامين <span class="num-ltr" dir="ltr">(9)</span></button>
+        <button type="button" class="f-tab" data-filter-status="PENDING">⏳ باقي <span class="num-ltr" dir="ltr">(14)</span></button>
+        <button type="button" class="f-tab" data-filter-status="RED_GATE">🚨 أحمر <span class="num-ltr" dir="ltr">(2)</span></button>
+        
+      </div>
+      <div class="tab-row" aria-label="تصفية حسب المرحلة">
+        <button type="button" class="t-chip active" data-filter-tier="ALL">كل المراحل</button>
+        <button type="button" class="t-chip" data-filter-tier="T0_TODAY">T0 اليوم <span class="num-ltr" dir="ltr">(8)</span></button>
+        <button type="button" class="t-chip" data-filter-tier="T1_THIS_WEEK">T1 هاد السيمانة <span class="num-ltr" dir="ltr">(12)</span></button>
+        <button type="button" class="t-chip" data-filter-tier="T2_DEC29_JAN25">T2 <span class="num-ltr" dir="ltr">(4)</span></button>
+        <button type="button" class="t-chip" data-filter-tier="T3_FEB_PLUS">T3 <span class="num-ltr" dir="ltr">(1)</span></button>
+      </div>
+      <div class="util-row">
+        <span class="count-label" id="visible-count">معروض: <span class="num-ltr" dir="ltr">25 / 25</span> قرار</span>
+        <button type="button" class="util-btn" id="toggle-all-deep" data-expanded="false">📂 فتح الشرح كامل</button>
+      </div>
+    </nav>
+
+    <section class="cards-list" id="cards-list">
+      
+      <article class="d-card st-prog" data-id="D3-3C" data-status="IN_PROGRESS" data-tier="T0_TODAY">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#01 · D3-3C</span>
+            <span class="status-pill st-prog">⚡ خدامين عليه</span>
+            <span class="tier-pill">T0 اليوم</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يحمي $2,425/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">توقيف أوتو-كومونتيرات 72 ساعة + قتل روبوت صوفيا (12/ساعة) وManyChat</bdi></h2>
+        <p class="card-en" dir="ltr">72h Fleet Comment Pause + Kill Sofia 12/hr Graph Bot &amp; ManyChat Overlap</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ1+HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">SWAP_TO_C</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">HQ #1 قتل الـ Cron الحي ديال كومونتيرات صوفيا ووقف النزيف الفوري.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">Wave 13A كيكودي القفل ديال 72 ساعة فالكود + المؤسس كيطفي ManyChat على صوفيا.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">تصفير عداد AIMD، الانتظار حتى يقبل Meta الطعن، وفتح P2 فقط بشروط HOT_US (&lt;=6/ساعة) من بعد 72 ساعة.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">HQ1 live cron killed; Wave 13A wiring 72h lock in block4_comments &amp; comment_pause_lock</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">تخيل معايا عندك ماكينة كدخل 2,425 دولار فالشهر، وميتا يلاه صيفطات ليك إنذار أحمر البارح كتقولك &#x27;كتستعمل روبوتات كتمثل البشر&#x27;. شنو كان السيستيم ديالنا كيدير هاد الصباح مع الـ 6:31؟ كان باقي كيضرب 12 كومونتير فالساعة بنفس الجملة كوبي-كولي من الدار البيضاء ومعاه ManyChat خدام فنفس الوقت! هادي ماشي أوتوماسيون، هادي رسالة انتحار لمارك زوكربيرغ على قبل 2.56% ديال المبيعات. كنطفيو هاد الحماق 72 ساعة دابا.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">Bio يجيب 97.4% من المبيعات ($2,424.91/mo صوفيا) مقابل 2.56% فقط (1/39) للكومونتيرات</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">Meta Portfolio P1 تلقى تقييد Account Integrity بسباب 460 رد (ذروة 47/ساعة)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">الريتش ديال ريلز صوفيا الجدد طاح بـ -99.6% (من 62,677 لـ 128 مشاهدة)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">عداد Graph AIMD بقى لاصق فـ 12.0/hr مع ManyChat full mode وردود مكررة حرفياً اليوم 06:31Z</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">روبوت صوفيا خدام بـ 12 رد/ساعة من IP محلي + ManyChat شاعل فنفس الوقت فوق Portfolio مقيد = خطر سحب الصفحة نهائياً فـ 24 ساعة.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">حماية كاملة لـ $2,425/mo (93.1% من الدخل) بكلفة مؤقتة &lt;$50، طعن Meta نقي، ومن بعد 72 ساعة فتح آمن فقط على P2 النقي (+$200-$380/mo).</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-prog" data-id="D3-2A" data-status="IN_PROGRESS" data-tier="T0_TODAY">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#02 · D3-2A</span>
+            <span class="status-pill st-prog">⚡ خدامين عليه</span>
+            <span class="tier-pill">T0 اليوم</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يحمي $1,638-$6,000/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">حيد ريلز عقوبة 60% اليوم + مسح 19 ريل روبوت ديال يناير (وخلي 720p السليم)</bdi></h2>
+        <p class="card-en" dir="ltr">Pull Today&#x27;s M36 60%-Penalty Reels + Delete 19 Jan Robot-TTS Reels (Keep Compliant 720p)</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ1+HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">MODIFY</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم جرد الـ 21 قنبلة موقوتة فـ MBS بالتفصيل (2 M36 + 19 روبوت ديال يناير).</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">HQ #1 كيمسح الـ 9 ريلز روبوت على P2 وP4 + المؤسس كيحيد M36 صوفيا يدوياً قبل 15:30Z.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">مسح الـ 10 ريلز روبوت ديال P1 قبل 5 يناير (delete_count==19) وفرض حاجز &gt;=10.5s قرعة فكل ريل جديد.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">HQ1 deleting P2/P4 robot-TTS Jan slots; Founder manual pull for Sofia M36 pre-15:30Z</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">شوف الجهل المركب: مصطفي كيعطيك 150% عمولة (66.57 دولار للطلب) بشرط توري القرعة 10 ثواني وتنطق جملة أمازون. حنا عندنا ريل ديال صوفيا غيتنشر اليوم مع 15:30 فيه غير 9.2 ثانية! على قبل 0.8 ثانية ناقصة، العمولة غتهبط من 150% لـ 60% على الأسطول كامل! وزيد عليها 19 فيديو بصوت روبوت مزروعين فيناير بحال الألغام. كنحيدو القنابل دابا، ولكن ما كنحرقوش 720p السليم باش ما نبقاوش ناشفين فـ Boxing Day.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">9.2s jar &lt; 10.0s cliff على P1_M36_SOFIA_02 (مبرمج اليوم 15:30Z) وCARLOS_02 (غدا 16:30Z)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">عقوبة 150% -&gt; 60% = خسارة -$39.94 لكل طلب (-$1,637.60/mo أساسي حتى -$6,000/mo فيناير)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">19 ريل روبوت مؤكد فـ MBS (10 على P1، 7 على P2، 2 على P4) مبرمجين لـ 10-15 يناير (delete_count=0)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">الأسطول عندو 0 مقاطع [B] بدقة 1080p اليوم، ورصيد صوفيا كيسالي غدا 24 دجنبر (1.34 يوم)</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">21 فيديو مخالف مبرمجين يتنشرو أوتوماتيك = خسارة مؤكدة ديال 60% فالعمولة على جميع الحسابات أو شلل كامل فالنشر فـ 25 دجنبر.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">حماية $1,638-$6,000/mo من عقوبة 60% + ضمان &gt;=10.5s قرعة وجملة النطق الحرفي + استمرار النشر السليم بـ 720p حتى يوجدو بدائل 1080p.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-prog" data-id="D2-1A" data-status="IN_PROGRESS" data-tier="T0_TODAY">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#03 · D2-1A</span>
+            <span class="status-pill st-prog">⚡ خدامين عليه</span>
+            <span class="tier-pill">T0 اليوم</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يحمي $29,099/yr</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">قفل برمجي إجباري (Fail-Closed) لـ Portfolio P1 + عزل كامل بين الصفحات</bdi></h2>
+        <p class="card-en" dir="ltr">Code-Wire Portfolio P1 Fail-Closed Freeze &amp; Cross-Page Burst Guard</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">MODIFY</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم إثبات ثغرة الكود: block7_publisher ما فيهش حتى شرط واحد كيحبس Portfolio P1 المقيد.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">Wave 13A كيكودي القفل الصارم فـ block7 وblock4 وblock3 وGraph Engine + تفعيل Burst Guard.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">تستات الوحدة (pytest) + فيريفيكاسيون مستقلة، والحفاظ على العزل الكامل لـ P2 وأي Pod جاي.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Wave 13A implementing state/portfolio_freeze.json + hard guards in publisher/comment engines</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">الدراري كتبو فملف ماركداون &#x27;عافاك ما تقربش لصفحة صوفيا المقيدة&#x27; وناضو ينعسو. ولكن البايثون ما كيقراش الماركداون! لقينا السكريبت ديال النشر فيه صفر (0) شروط كتمنع التعديل على Portfolio P1 ودالة الحماية كانت مكتوبة وما كيعيط ليها حتى حد! بحال إلا درتي قفل ديال البلاستيك لبنكة فيها 93% من فلوسك. دابا كنركبو قفل ديال الحديد فالكود نفسو: أي محاولة تقيس P1 كترجع Error فالبلاصة.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">Portfolio P1 يمثل $2,424.91/mo ($29,099/yr = 93.1% من المبيعات الناضجة)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">فحص AST المباشر: 0 فحوصات dom_mutation_freeze داخل block7_publisher.py</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">دالة check_cross_page_profile_burst() معرفة مرة واحدة وغير مستدعاة نهائياً</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">إلزامية عزل Stack كامل لـ P2 والـ Pods الجايين (Admin، BM، SIM، Router مستقل)</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">التجميد مكتوب غير فالهضرة (Prose)؛ أي Cron أو سكريبت يقدر يعدل Bio ولا يبوسطي على P1 المقيد ويجيب الضربة القاضية الثانية (Ban نهائي).</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">حماية برمجية غير قابلة للتجاوز (Fail-Closed) على P1 كامل حتى يتقبل الطعن، وتقليص خطر أي Ban مستقبلي لأقل من 25% من الدخل.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-prog" data-id="D2-2A" data-status="IN_PROGRESS" data-tier="T0_TODAY">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#04 · D2-2A</span>
+            <span class="status-pill st-prog">⚡ خدامين عليه</span>
+            <span class="tier-pill">T0 اليوم</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يوفر $720/yr + يفتح P2</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">تثبيت P2 بـ USB/Watchdog + فحص إلزامي لـ 67 فيديو قبل أي نشر</bdi></h2>
+        <p class="card-en" dir="ltr">USB-Primary Control Plane on P1/P2 + Mandatory 150% QA Before Flushing P2&#x27;s 67 MP4s</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ1+HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">MODIFY</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم كشف 30 انقطاع SSH فـ 8 أيام (9.65 ساعة عمى صامت) وكابل USB محطوط فـ P4 اللي كيدخل 0 دولار.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">Wave 13A كيقاد سكريبت الفحص لـ 67 فيديو ديال P2 + مراقبة P1؛ المؤسس كيركب USB والشارجور فـ P1.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">تصفية الـ 67 فيديو من أي فيديو مخالف لـ 150% أو فيه صوت غلط، فتح b4_paused، ورفع مخزون P2 لـ &gt;=7 أيام.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Wave 13A building scripts/hq2/qa_p2_backlog_150.py + P1/P2 immune telemetry probes</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">شوف الكوميديا السوداء: تيليفون P2 عليه 67 فيديو واجدين والناس كانو باغيين يطلقوهم دفعة واحدة بلا فحص، فحين 65% من الفيديوهات القديمة فيها خطر عقوبة 60% وفيديوهات كارلوس تخلطو مع هيكتور! وزيد عليها كابل الـ USB الوحيد ديال الماك راكب فـ P4 اللي كيجيب 0 دولار ومخليين P1 وP2 معلقين بخيط واحد ديال Tailscale! كنحيدو الخيانة ديال USB، كنفلتريو الـ 67 فيديو واحد بواحد، وعاد كنطلقو P2 نقي.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">30 حادثة انقطاع SSH على P2 فـ 8 أيام (9.65 ساعة انقطاع بلا تسجيل فـ immune_incidents)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">650 إعادة تشغيل لـ Pocket AI على P2، وb4_paused=true، والرصيد طايح لـ 2.49 يوم</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">67 MP4 محبوسين فـ ready_to_post على P2، و65.2% (15/23) من الماسترز القدام مهددين بعقوبة 60%</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">توفير $720/yr برفض D2-2C (SIM إضافي بـ $60/mo) والاعتماد على USB بـ $0</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">انقطاعات عمياء فـ P2 + نشر عشوائي لـ 67 فيديو يقدر يطيح عمولة الأسطول كامل لـ 60% (-$1,638/mo) + كابل USB ضايع فـ P4.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">اتصال USB أساسي + Tailscale احتياطي (&lt;15s) بـ $0، وإطلاق آمن لـ 480K مشاهدة شهرياً على P2 بمخزون &gt;=7 أيام مضمون 150%.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-prog" data-id="D1-3B" data-status="IN_PROGRESS" data-tier="T0_TODAY">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#05 · D1-3B</span>
+            <span class="status-pill st-prog">⚡ خدامين عليه</span>
+            <span class="tier-pill">T0 اليوم</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 +$600-$1,500/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">قطع 0 كريدي جديد على P4 EN + سقف أقصى 10% حتى اختبار 4 يناير</bdi></h2>
+        <p class="card-en" dir="ltr">Cut Partner P4 EN to 0 New Flow Credits &amp; Hard Cap &lt;=10% Live Share Until Jan 4 Gate</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">SWAP_TO_B</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">إجماع 9/9 شركات خارجية على وقف نزيف 1,200 كريدي على تيليفون الشريك اللي دار 0 مبيعات.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">Wave 13B كيعدل خطة 29 دجنبر باش يهبط حصة P4 من 1,200 كريدي لـ 0 كريدي جديد.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">إصلاح Bio ديال دينيس بـ $0 قبل أي بوست، وتقييم P4 نهار 4 يناير على الزيارات والـ US Bio CTR فقط.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Wave 13B refactoring build_dec29_anchor_burn_plan.py to 0 new cr on P4 EN</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">تيليفون P4 دار 0 كليك أمريكي و0 دولار مبيعات، وفوق هادشي إلا باع شي نهار كيقسم معاك النص بالنص (33.28 دولار بلاصت 66.57 دولار ديالك بوحدك). ودينيس عندها 132 زيارة و0 كليك حيت الـ Bio ديالها مهرس! ورغم هادشي الخطة القديمة كانت عاطياهم 1,200 كريدي — أكثر من صوفيا اللي كتجيب 93% من الأرباح! بحال إلا عندك عامل ما كيجيش للخدمة وكتعطيه البونيس ديال أحسن موظف. كنقطعو عليه الروبيني اليوم: 0 كريدي جديد.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">P4 EN: 4,341 مشاهدة (0.18% من الأسطول)، 0 US clicks، 0 Lens clicks، $0.00 مبيعات</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">هامش P4 الشريك = $33.28/طلب مقابل $66.57/طلب فـ Owned ES (الضعف 2x)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">P4 كان واخد 1,200/5,520 cr (21.74%) و33 كليك (28%) و50% من المبرمجين (12/24) وعندو 62 MP4 فالمخزون</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">نزيف Bio دينيس (P0_BIO_BLEED): 132 زيارة -&gt; 0 كليك</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">حرق 21.74% من الكريديات و50% من برمجة النشر على قناة 0 دولار ونص الربح، مع ضغط زايد بـ 28% على Flow UI.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">تحويل 1,080-1,200 كريدي مباشرة لـ Owned ES (ربح 2x) = استرجاع +$600 إلى +$1,500/mo، وتقليص ضغط Flow بنسبة 28%.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-prog" data-id="NEW-01" data-status="IN_PROGRESS" data-tier="T0_TODAY">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#06 · NEW-01</span>
+            <span class="status-pill st-prog">⚡ خدامين عليه</span>
+            <span class="tier-pill">T0 اليوم</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 +$1,200-$2,660/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">تصحيح خطأ تسعيرة Omni المضاعف (24cr بدل 48cr) + نظام x4 + اختبار نطق Rootation</bdi></h2>
+        <p class="card-en" dir="ltr">Fix Wave 12D 2x Omni Pricing Bug (24 cr vs 48 cr), Shift to x4 Paced Submits &amp; 2-Clip &#x27;Rootation&#x27; Gate</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">NET_NEW</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم إثبات الباغ 2.0x مباشرة من كود clean_flow_single_clip.py (24 cr/take لـ 8 ثواني 720p وليس 48 cr).</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">Wave 13B كيعاود بناء خطة 5,520 كريدي بنظام tournament_8s_x4 (96 cr = 4 تيكات) و&gt;=90% Owned ES.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">احترام تهدئة Veto (24/8)، تشغيل اختبار 2 كليبات (29 cr) لنطق &#x27;Rootation&#x27;، وتصحيح خطأ &#x27;una sola gomita&#x27; إلى &#x27;dos gomitas&#x27;.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Wave 13B rewriting plans/dec29_5521cr_anchor_vault_burn_plan.json with 24cr x4 math</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">الورقة ديال Wave 12D كانت حاسبة 48 كريدي للقطة فحين السيستيم كياخد غير 24 كريدي! يعني نص الكريديات اللي غتموت نهار 29 دجنبر كانت غتضيع فالهواء ولا غتضرب Flow UI بجوج مرات الكليكات وحنا أصلاً فحالة إنذار أحمر (24/8)! وزيد عليها 11/11 فيديو فـ Veo-Lite كانو كيعوجو سمية &#x27;Rootation&#x27; ومقطع ديال صوفيا كان كيقول &#x27;حبة واحدة&#x27; بلاصت &#x27;جوج حبات&#x27;. كنصلحو الحسابات دابا ونربحو 180+ لقطة ناضية بنص الكليكات.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">خطأ محاسبة 2.0x: الخطة حاسبة 48 cr/take (90 تيك) والحقيقة 24 cr/take (tournament_8s_x4 = 96 cr لـ 4 تيكات)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">حساب Google Ultra فحالة HQ3 CRITICAL_VETO (submits_today=24/8) و118 كليك كانت غتحرق الحساب ($199.99/mo)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">11/11 من تجارب Veo-Lite الخام عوجو نطق &#x27;Rootation&#x27; فـ Whisper ASR</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">خطأ الجرعة فـ ANC_DEC24_SOFIA_B_016 (&#x27;una sola gomita&#x27; مقابل الجرعة الرسمية 2 حبات)</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">ضياع ~2,160 كريدي قبل 29 دجنبر أو حظر حساب Flow Ultra بـ 118 كليك + إنتاج مقاطع CTA كتنطق البراند غلط.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">خفض الكليكات من 118 لـ ~55 كليك آمن بنظام x4، تحويل الكريديات لـ 180+ مقطع 1080p Owned ES (+$1,200-$2,660/mo فـ Q1).</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-prog" data-id="NEW-02" data-status="IN_PROGRESS" data-tier="T0_TODAY">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#07 · NEW-02</span>
+            <span class="status-pill st-prog">⚡ خدامين عليه</span>
+            <span class="tier-pill">T0 اليوم</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يحمي $2,545/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">تأمين تيليفون P1 (ضو + Wi-Fi=0 + USB) + تدقيق التعديلات المعلقة فـ block7_publisher</bdi></h2>
+        <p class="card-en" dir="ltr">Close Phone #1 (97.6% US Clicks) Power/Wi-Fi/USB Blind Spots + Audit Dirty block7_publisher.py</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ1+HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">NET_NEW</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم كشف أن P1 خدام بلا مراقبة Wi-Fi وبلا شارجور، وبوجود +144/-33 سطر غير محفوظة فـ block7_publisher.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">Wave 13A كيزيد فحص wifi_on==0 وإنذار البطارية والحرارة لـ P1 + تدقيق block7 و9 ملفات MP3 مضاعفة الحجم.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">المؤسس يبرونشي P1 فالضو وUSB اليوم، ونتأكدو من نظافة Git ديال الناشر قبل ما ينشر أي فيديو جديد.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Wave 13A adding P1 wifi_on==0/battery probes in fleet_immune_system.py + auditing dirty worktree</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">تخيل معايا عندك تيليفون واحد كيجيب 97.6% من الكليكات الأمريكية و97.7% من الفلوس، ولكن حنا مراقبين غير P2 وP4 اللي ما كيجيبوش الفلوس ومخليين P1 بلا فحص Wi-Fi وبلا كابل USB والبطارية ديالو كتنزل لـ 84%! وفوق هادشي ملف النشر الرئيسي فيه 144 سطر مبدلين وما متسجلينش فـ Git و9 ملفات أوديو تضرب حجمهم فـ 3! راه بحال إلا سايق فيراري بلا فران وما كتعرفش شكون اللي فتح الكابو البارح.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">P1 (صوفيا + كارلوس + لوبيتا) = 681/698 كليك أمريكي (97.6%) و$2,544.92/mo (97.7% من المبيعات)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">حالة P1 الحية: battery_plugged=false (84%، وسبق طاح لـ 28%)، wifi_on=null (غير مراقب)، 0 كابل USB</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">P2 وP4 لاصقين على 100% بطارية 24/7 (حرارة 29-31°C = خطر انتفاخ البطارية)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">تعديلات غير محفوظة: +144/-33 سطر فـ block7_publisher.py و9 ملفات cta_audio مضاعفة الحجم</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">احتمال طفية مفاجئة لـ P1 أو تسرب صامت لـ Wi-Fi المغربي (حظر Geo)، ونشر بكود غير مراجع قد يكسر Law A.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">حماية $2,545/mo (97.7% من الدخل) بـ $0: مراقبة إلزامية لـ wifi_on==0، كابل USB أساسي، إنذارات بطارية/حرارة، وكود ناشر نظيف.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-prog" data-id="NEW-06" data-status="IN_PROGRESS" data-tier="T0_TODAY">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#08 · NEW-06</span>
+            <span class="status-pill st-prog">⚡ خدامين عليه</span>
+            <span class="tier-pill">T0 اليوم</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 +$900-$2,100/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">فرض مرساة أمريكية فالثواني 0-4 + تفريق الشخصيات + سقف إعادة الاستعمال (&lt;=3 مرات)</bdi></h2>
+        <p class="card-en" dir="ltr">Enforce 0–4s Spoken US-Exclusive Geo Anchor, Persona Separation &amp; TMK+PDQF Reuse Cap</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">NET_NEW</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">التدقيق كشف أن 68.8% من هوكات ES ما كتذكرش أمريكا حتى الثانية 19، وصوفيا ولوبيتا كيشاركو نفس الكوزينة.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">Wave 13B كيبني الـ Linter الآلي اللي كيرفض أي سكريبت ES ما فيهش إشارة أمريكية حصرية فالثواني 0-4.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">حظر كلمات &#x27;Costco/Walmart&#x27; (الموجودة فالمكسيك)، تفريق الكوزينات، وسقف &lt;=3 ريلز لكل زوج [B]+[C] فـ 30 يوم.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Wave 13B building scripts/hq2/lint_wave12d_us_anchor_and_uniqueness.py</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">ملي كتقول فالهوك &#x27;فـ Walmart ولا Costco&#x27;، خوارزمية فيسبوك كتصيفط الفيديو للمكسيك وكولومبيا حيت المكسيك فيها 3,000 Walmart و41 Costco! ونتا كتشوف المشاهدات طالعين وكتفرح، ولكن 45% من الكليكات كيمشيو لـ LATAM وما كيربحوك حتى درهم! وفوق هادشي 6 شخصيات كيعاودو نفس السكريبت ونفس الكوزينة وميتا عندها TMK+PDQF كيضرب &#x27;Unoriginal Content&#x27;. من اليوم: فالثواني 0-4 خاص تكون &#x27;Estados Unidos / dólares / Target / CVS / Walgreens / H-E-B&#x27; وإلا ما كيدوزش للـ Flow.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">22/32 (68.8%) من هوكات Slot-A و31/36 (86.1%) من Slot-B ما فيهمش إشارة US حتى الثانية ~19</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">ضياع LATAM: 20.9% فالأستول كامل و44.95% على كارلوس بسباب إشارات Costco/Walmart المشتركة مع المكسيك</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">تطابق صور الخلفية (نفس الكوزينة بين صوفيا ولوبيتا) وتكرار 80-85% من فريمات [B]+[C] بلا سقف</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">الهدف: سقف &lt;=3 استعمالات لكل [B]+[C] فـ 30 يوم لكل شخصية و0 مشاركة بين الشخصيات</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">حرق كريديات Flow على هوكات كتجلب جمهور LATAM بلا مبيعات + خطر خنق الريتش بفلتر المحتوى المكرر ديال ميتا.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">تقليص ضياع LATAM من 21-45% لأقل من 5% + ريتش نظيف فـ Q1 (+$900 إلى +$2,100/mo من نفس عدد المشاهدات).</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-prog" data-id="NEW-07" data-status="IN_PROGRESS" data-tier="T1_THIS_WEEK">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#09 · NEW-07</span>
+            <span class="status-pill st-prog">⚡ خدامين عليه</span>
+            <span class="tier-pill">T1 هاد السيمانة</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يحمي $90-$400/يوم</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">تصحيح باغ bool(None) ديال نفاد المخزون الكاذب + فرض Proxy أمريكي 100% على فحص المخزون</bdi></h2>
+        <p class="card-en" dir="ltr">Fix gate_munger bool(None) False-OOS Bug + Enforce 100% US-Proxied ASIN Canary</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">NET_NEW</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم التحقق المباشر: المنتوج متوفر فعلاً فـ Amazon US بـ $39.99 والإنذار كان غير باغ فبايثون.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">Wave 13A كيصلح gate_munger_unit_economics.py (ثلاث حالات: True/False/UNKNOWN_GEO_MA) وasin_buybox_canary.py.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">إضافة قاطع تلقائي إلا طاح Lens Click-to-ATC تحت 5% (فوق 40 كليك) لاكتشاف نفاد المخزون الحقيقي فـ Q1.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Wave 13A patching gate_munger_unit_economics.py &amp; asin_buybox_canary.py</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">هاد الصباح السيستيم صونا إنذار أحمر &#x27;السلعة تقاضات من أمازون!&#x27; والكل تخلع. ملي قلبنا الكود، لقينا 7 من 10 فحوصات دازو من المغرب بلا بروكسي أمريكي، وأمازون رجعت ليهم null (ما باينش). جا الكود ديال بايثون دار bool(None) اللي كتساوي False، وخلق لينا أزمة وهمية! المصيبة ماشي غير فالخلعة الكاذبة: المصيبة هي إلا تقاضات السلعة بصح فيناير ما غتفرقش واش بصح تقاضات ولا غير بروكسي المغرب طافي. كنصلحو الباغ اليوم.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">صف #80 (us_proxy_used=true، 02:19Z): in_stock=true، buybox_present=true، price=$39.99 (Rootation)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">7/10 فحوصات أخيرة (منها صف #81) دازو بـ us_proxy_used=false ورجعو GEO_UNAVAILABLE_MA وin_stock=null</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">gate_munger_unit_economics.py سطر 122-123: bool(None) == False صنع إنذار كاذب</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">كسر الصمت: قاطع Lens ATC &lt; 5% (على &gt;=40 كليك) + إنذار P1_CANARY_PROXY_BLIND بعد 2 فشل متتالي</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">70% من فحوصات المخزون عمياء بـ IP مغربي، وإنذار كاذب كيخبي نفاد المخزون الحقيقي (خطر حرق $90-$400/يوم فترافيك خاوي).</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">فحص مخزون أمريكي 100% نقي (بلا أي رابط أفلييت، MA==281 محفوظ) + كشف فوري لأي Stockout حقيقي فـ Q1.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-red" data-id="NEW-03" data-status="RED_GATE" data-tier="T1_THIS_WEEK">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#10 · NEW-03</span>
+            <span class="status-pill st-red">🚨 قرار أحمر</span>
+            <span class="tier-pill">T1 هاد السيمانة</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يحمي 100% من الدخل</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">🚨 قرار أحمر (30 دجنبر): تجديد حساب الروابط (55 رابط) قبل هاوية 3 يناير 03:51Z</bdi></h2>
+        <p class="card-en" dir="ltr">Pre-Empt 2027-01-03 03:51Z Link-Router Account Expiry Cliff (55 Active Links)</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">FOUNDER_MANUAL</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">NET_NEW</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم كشف تاريخ انتهاء الصلاحية الحقيقي فـ API: 2027-01-03 03:51:48Z (خطة Small، 55 رابط) بـ 0 مراقبة فـ company_os_gate.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">مقيد بـ Red-Gate ديال الصرف ($0.00 اليوم) — خاص إضافة المراقبة فالكود هاد السيمانة وتأكيد التجديد نهار 30 دجنبر.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">برمجة إنذار &lt;14 يوم (WARN) و&lt;72 ساعة (P0) من الكاش بلا كليك، وتأكيد الدفع/التجديد التلقائي مع المؤسس نهار 30 دجنبر.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Red-Gate scheduled Dec 30; code guard queued for T1 company_os_gate + D5-3A Line 4</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">هادي هي القنبلة اللي ما شافتها حتى شي Deck من الخمسة! حنا موجدين حملة راس العام وكنجمدو الصرف حتى 6 يناير... ولكن حساب الروابط اللي فيه 55 رابط ديال الأسطول كامل وكيدير Deep-Link لتطبيق أمازون غيموت نهار 3 يناير مع الـ 3:51 ديال الصباح! والـ API ما فيه حتى علامة كتأكد واش التجديد أوتوماتيك ولا لا. يعني فنص أقوى سيمانة فالعام، كانو 100% من الروابط غيطفو بمرة. نهار 30 دجنبر عندك Red-Gate رسمي لتأكيد التجديد.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">حساب Link-Router (Small Plan): expiry_date = 2027-01-03 03:51:48Z (باقي ~10.9 أيام)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">55 رابط نشط + ميزة escape_inapp_browser=true وbridge_auto_redirect=true مربوطة بالحساب</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">الـ API ما كيرجعش auto_renew boolean، وcompany_os_gate.py فيه 0 فحوصات على انتهاء الاشتراك</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">تاريخ الانتهاء جاي وسط فترة تجميد الصرف (23 دجنبر - 6 يناير) وذروة طلبات رأس العام</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">خطر انقطاع مفاجئ لـ 100% من الروابط فـ 3 يناير وانهيار التحويل (جدار تسجيل الدخول فمتصفح فيسبوك) فنص ذروة Q1.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">إنذار مبرمج فـ company_os_gate والـ Morning Receipt + تجديد مؤكد قبل 30 دجنبر يحمي 100% من الدخل ($2,729-$8,500+/mo).</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="D5-1B" data-status="PENDING" data-tier="T1_THIS_WEEK">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#11 · D5-1B</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T1 هاد السيمانة</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 +$1,200-$3,500 Q1</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">تحويل &gt;=90-100% للمملوك الإسباني (Owned ES) بخطة Q1 من 3 موجات حتى 25 يناير</bdi></h2>
+        <p class="card-en" dir="ltr">Go &gt;=90–100% Owned ES Across 3-Wave US Hispanic Q1 Playbook (Through Jan 25)</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ1+HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">SWAP_TO_B</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تصويت 8/9 شركات خارجية لقلب D5-1A (75/25) إلى D5-1B (&gt;=90% Owned ES).</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">في انتظار انتهاء Wave 13B من خطة الكريديات وتجهيز خزنة [B]/[C] + هوكات الموجة 1.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">تعبئة خزنة Owned ES أوفلاين (23-28 دجنبر) ونشر 3 موجات: 26 دجنبر-5 يناير (Recalentado)، 6-25 يناير (Rosca de Reyes)، 26 يناير-15 فبراير (إعادة الشراء).</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Pending Wave 13B burn plan completion + P2 QA unlock</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">100% من المبيعات (39/39)، 100% من الكليكات الأمريكية (833/833)، و100% من الإضافة للسلة جايين من Owned ES، وكانو باغيين يعطيو 25% للـ EN اللي دار 0 دولار! وزيد عليها غلطو فالتقويم الثقافي: الجمهور اللاتيني فـ US ما كيبداش الريجيم نهار 1 يناير، كياكلو حتى من ورا عيد Rosca de Reyes (6 يناير) وعاد كيقولو &#x27;Ahora sí empiezo&#x27; بين 7 و25 يناير! كنجمعو &gt;=90% من القوة فـ Owned ES ونركبو على الموجات الثلاثة كاملين.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">Owned ES = 100% من الطلبات الناضجة (39/39)، 100% من US Clicks (833/833)، 100% من Bio ATC (227/227)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">رصيد النشر مهدد بالانقطاع: صوفيا 1.34 يوم (24 دجنبر)، إيلينا 1.49 يوم، هيكتور 2.53 يوم</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">موسمية US Hispanic (Guadalupe-Reyes): ذروة ثانية ضخمة بعد 6 يناير (7-25 يناير) + موجة إعادة شراء 26 يناير-15 فبراير</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">فصل الإنتاج أوفلاين عن النشر العضوي الآمن (2-3 ريلز/يوم/صفحة على P2) + التزام FDA/FTC</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">تبديد 25% من أقوى موسم فالسنة على EN (0 مبيعات) + وقف الحملة مبكراً قبل ذروة 7-25 يناير اللاتينية + جفاف مخزون 25 دجنبر.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">تركيز &gt;=90-100% من المخزون على $66.57/طلب عبر 3 موجات Q1 ممتدة (+$1,200 إلى +$3,500 عمولة إضافية فـ Q1).</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="D1-1A" data-status="PENDING" data-tier="T1_THIS_WEEK">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#12 · D1-1A</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T1 هاد السيمانة</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 +$1,200-$2,800/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">استنساخ هندسة صوفيا (ماشي السكريبت الحرفي) على P2 النقي أولاً: إيلينا، هيكتور، وماريسول</bdi></h2>
+        <p class="card-en" dir="ltr">Clone Sofia Conversion Architecture onto Clean P2 First (Elena, Hector, Unfrozen Marisol)</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ1+HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">MODIFY</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم كشف احتكار صوفيا (92.3% من الطلبات) + فك تجميد ماريسول فالتوجيه السابق رغم بقائها بـ 0% فـ Bandit.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">في انتظار تأمين P2 (D2-2A) وإعادة ضبط Page Bandit (NEW-05) قبل إطلاق الاستنساخ.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">فك تجميد ماريسول فـ Bandit، تطبيق هندسة صوفيا الرباعية بزاوية مستقلة لكل شخصية على P2، وتأجيل تفعيل لوبيتا (P1) حتى يقبل Meta الطعن.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Queued behind D2-2A P2 stabilization &amp; NEW-05 bandit reset</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">شوف المفارقة: إيلينا وهيكتور على تيليفون P2 كيوقفو المشاهد أحسن من صوفيا (37.2% و40.9% Hold مقابل 35.7% لصوفيا) و100% من جمهورهم أمريكي، ولكن ما كيجيبوش كليكات حيت الهوك والجسم والـ CTA ما مبنيينش بهندسة صوفيا! وماريسول عندها 35.6% كومونتيرات ديال الشراية ولكن الـ Bandit مخليها بـ 0%! ورفضنا تشغيل لوبيتا دابا حيت مشاركة نفس بروفايل الأدمن مع صوفيا المقيدة. كنكبرو P2 النقي هو الأول ونكسرو احتكار الصفحة الواحدة.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">صوفيا = 36/39 طلب ناضج (92.3%، $1,616.61 مبيعات، 18.26% Lens ATC، $17.73 صافي لكل 10K مشاهدة)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">P2: إيلينا (164.3K مشاهدة، 37.2% Hold) وهيكتور (155.1K، 40.9% #1 Hold) بـ 100% نقاء US ولكن 0.84 كليك/10K فقط</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">ماريسول (160.8K مشاهدة، 1 طلب ناضج، 35.6% نية شراء) محررة فـ Wave 10V ولكن مجمدة بـ 0.0% فـ Bandit</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">لوبيتا تشارك نفس FB Admin Profile مع صوفيا على P1 (خطر عدوى أثناء الطعن)</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">93.1% من الدخل معلق بصفحة واحدة مقيدة، و480K مشاهدة أمريكية نقية على P2 كتحرق بلا تحويل، وماريسول مقتولة بـ 0%.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">تنويع الدخل وتنزيل حصة صوفيا تحت 60% عبر 3 صفحات P2 نظيفة بـ +$1,200 إلى +$2,800/mo صافي معدل المخاطر (بلا تكرار مع D3-1A).</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="D1-2A" data-status="PENDING" data-tier="T1_THIS_WEEK">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#13 · D1-2A</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T1 هاد السيمانة</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 +$600-$1,400/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">تحويل كارلوس: قتل هوكات الضحك وCostco -&gt; هوكات ألم أمريكية + زر Shop Now + اختبار 7 يناير</bdi></h2>
+        <p class="card-en" dir="ltr">Carlos Pivot: Kill Comedy/Costco Hooks -&gt; US-Exclusive Pain Hooks + Shop Now + Jan 7 Gate</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">MODIFY</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم إثبات تسرب 44.95% من كليكات كارلوس خارج أمريكا مقابل 93.3% نقاء أمريكي على زر Shop Now ديالو.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">Wave 13B كيعيد كتابة قائمة كارلوس فـ Wave 12D (6 [A] / 4 [B] / 2 [C]) وبلا أي مقلب كوميدي.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">تخزين فيديوهات كارلوس الجديدة أوفلاين حتى يتقبل طعن P1، تقليص عداد الكومونتيرات من 144/hr لـ &lt;=6/hr، والاختبار النهائي 4-7 يناير.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Queued in T1 after Wave 13B script rewrite + P1 appeal safety</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">كارلوس عندو 598 ألف مشاهدة (ربع الأسطول كامل!) و98.8% جمهور جديد قابل للتوجيه. علاش كيدخل غير 2.01 دولار لكل 10K مشاهدة؟ حيت كيدير مقالب ضحك لمراتو وكيقول &#x27;Costco&#x27;، فـ 45% من الكليكات كيمشيو للمكسيك! فنفس الوقت، زر Shop Now ديال نفس كارلوس جايب 93.3% جمهور أمريكي! يعني البئر عامر بالبترول وحنا كنغرفو بالغربال. كنحيدو الضحك وCostco، كنخدمو الألم الليلي بمرساة أمريكية، وكنعطيو اختبار منطقي نهار 7 يناير (ماشي 29 دجنبر اللي كيخالف قانون 48h lag).</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">كارلوس: 597.7K مشاهدة (25.1% من الأسطول)، 98.8% غير متابعين، 7,000 زيارة بروفايل</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">تسرب Geo فادح: 55.05% US فقط (44.95% خارج US) مقابل 85.05% لصوفيا (p &lt; 1e-18) و5.93% Lens ATC</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">زر Shop Now ديال كارلوس محقق 93.3% نقاء أمريكي (14/15)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">بوابة التقييم المعدلة: &gt;=75% US على &gt;=65 كليك يوم 4 يناير، و&gt;=12-13% ATC على &gt;=115 Lens كليك (T&gt;=72h) يوم 7 يناير</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">598K مشاهدة كتمشي لـ LATAM بسباب هوكات المقالب وCostco = $2.01 فقط لكل 10K مشاهدة وعداد كومونتيرات مجنون على 144/hr.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">سد 71% من نزيف LATAM وتوجيه الترافيك لزر Shop Now (93.3% US) = +$600 إلى +$1,400/mo إضافية بـ $0 هاردوير.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="D3-1A" data-status="PENDING" data-tier="T1_THIS_WEEK">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#14 · D3-1A</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T1 هاد السيمانة</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 +$450-$1,100/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">توجيه روابط صوفيا القديمة لصفحة أمازون الإسبانية عبر API + إصلاح Bio وShop Now على P2/P4</bdi></h2>
+        <p class="card-en" dir="ltr">Zero-Click API Flip Remaining Legacy ES Slugs to ES-PDP + Shop Now &amp; Bio Upgrade on P2/P4</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ1+HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">MODIFY</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم تصحيح التضخيم: إيلينا وهيكتور ديجا تقلبو فـ Wave 10V (19 دجنبر)، ولكن 2 روابط قديمة ديال صوفيا (116 كليك) باقيين فـ EN PDP.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">جاهز للتنفيذ عبر API PUT فقط (0 كليك، MA==281) + تعديل DOM على P2 وP4 النقيين قبل 26 دجنبر.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">قلب الرابطين القديمين ديال صوفيا عبر API، تحديث Bio ماريسول ودينيس وغريس (مع تصريح Amazon Associate)، وتأجيل أي تعديل DOM على P1 المقيد.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Queued for T1 zero-click Link-Router API PUT + P2/P4 Bio sync pre-Dec 26 12:00Z</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">95.33% من الناس اللي كيدخلو للبروفايل كيخرجو بلا ما يكليكيو! ولقينا واحد السر خطير: زر &#x27;Shop Now&#x27; ديال فيسبوك كيجيب 98.3% أمريكيين نقيين مقابل 77.6% فقط فالرابط النصي ديال الـ Bio! وزيد عليها Deck #3 كانت كتحسب ربح وهمي على روابط إيلينا وهيكتور اللي ديجا مصلوحين من 19 دجنبر ونسات 2 روابط خدامين ديال صوفيا باقي كيرميو اللاتينيين لصفحة إنجليزية! كنصلحو الروابط عبر API بـ 0 كليك، وكنقادو Bio ديال P2 وP4، وما كنقيسوش DOM ديال P1 دابا.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">95.33% تسرب فالبروفايل (21,886 من 22,959 زائر ما كليكوش) و0.75% فقط تحويل Bio عند ماريسول</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">زر Shop Now يحقق 98.3% نقاء أمريكي (59/60) مقابل 77.6% للـ Bio النصي (653/841)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">2 روابط قديمة نشطة لصوفيا (58+58 كليك، 86 US) باقية موجهة لـ English PDP بدل Spanish PDP</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">تأكيد Wave 10V (19 دجنبر): إيلينا وهيكتور ديجا محولين لـ Spanish PDP (حذف الربح المكرر)</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">تسرب زبائن صوفيا القدام لصفحة إنجليزية + Bio ميت على ماريسول ودينيس + خطر لمس DOM ديال P1 أثناء التقييد.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">تحويل 100% من الروابط الإسبانية لـ ES PDP عبر API + توحيد Shop Now وBio نقي على P2/P4 = +$450 إلى +$1,100/mo بـ $0.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="D2-3A" data-status="PENDING" data-tier="T1_THIS_WEEK">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#15 · D2-3A</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T1 هاد السيمانة</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يوفر $2,400/yr</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">رفض اشتراك Flow الثاني ($200/mo) + توحيد حدود Flow + تفريغ &gt;=70GB من الماك + فصل صحة الهواتف عن PC2</bdi></h2>
+        <p class="card-en" dir="ltr">Kill $200/mo Flow #2 + Unify Flow Caps + Split Phone vs PC2 Health + Free 70GB Host Mac SSD</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ1+HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">MODIFY</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم تفنيد خرافة &#x27;رفع السكور لـ 85+&#x27; (مستحيل رياضياً بلا $20K-$40K مبيعات) وكشف أن الماك بقات فيه غير 51.8 GiB.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">في انتظار تنفيذ التنظيف الخارجي للماك (خارج الـ 22GB repo) وتوحيد عداد Flow (HQ3 8/day vs 24/24h).</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">تفريغ &gt;=70-90 GiB من الكاش وDownloads (بلا مسح أي ماستر 1080p)، قاطع &lt;30 GiB، وفصل P1+P2 Quorum عن PC2 فـ company_os_gate.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Queued for T1 host cache cleanup + unified Flow ledger + gate split</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">الماك كلو فيه 460 جيجا وبقات فيه غير 51.8 جيجا خاوية، والـ Deck كان كيقول &#x27;نقيو الـ repo باش نربحو 30%&#x27;... والـ repo كامل فيه غير 22 جيجا! يعني خاصك تمسح الـ repo 4 مرات باش توصل لداك الرقم! وفوق هادشي كانو باغيين يشريو اشتراك Flow ثاني بـ 200 دولار فالشهر وحنا عندنا غير 6 شخصيات وموحدناش حتى العداد ديال الكليكات (واحد كيقول 8 والآخر كيقول 24)! كنوفرو 2,400 دولار فالعام، كنقيو 70+ جيجا من كاش الماك الحقيقي، ونوحدو عداد Flow.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">حالة Mac SSD الحقيقية: 51.7-51.85 GiB خاوية فقط (11.23%)، والـ repo كامل حجمو 22 GB فقط</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">تضارب حدود Flow: HQ3 CRITICAL_VETO عند 8/يوم (الوضع الحالي 24/8) مقابل clean_flow على 24/24h</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">حساب السكور: company_os_gate = 21.44 (منها 1.95/30 فقط للمبيعات) — يستحيل بلوغ 85+ قبل $20K-$40K/mo</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">رفض D2-3C يوفر $2,399.88/yr ($199.99/mo)؛ اشتراك واحد يكفي لـ 18-25 شخصية بنظام x4</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">خطر توقف الرندر فجأة بـ ENOSPC على الماك + تضارب عدادات Flow + غطاء أعمى من PC2 فوق صحة هواتف الفلوس + هدر $2,400/yr.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">توفير $2,400/yr + &gt;120 GiB مساحة آمنة بالماك مع قاطع &lt;30 GiB + عداد Flow موحد (&lt;=14-18/24h) + رؤية صافية لهواتف P1+P2.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="D5-2B" data-status="PENDING" data-tier="T1_THIS_WEEK">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#16 · D5-2B</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T1 هاد السيمانة</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يسترجع 15-20h/wk</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">تجميد 14 يوم لبناء الأدوات والـ Decks + قتل Colab T4 Shelfware + إبقاء 4 طوارئ حقيقية مفتوحة</bdi></h2>
+        <p class="card-en" dir="ltr">14-Day Feature/Deck Freeze (Ship-Before-Deck) + Kill Colab Pre-Filter + Keep 4 Live P0s</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ1+HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">SWAP_TO_B</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم كشف التضخم البيروقراطي (150 HANDOFF مقابل 10 شحنات حقيقية، و151 ملف HTML) مع إنقاذ 4 P0 حقيقية من الأرشفة العمياء.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">قانون تجميد 14 يوم (23 دجنبر - 6 يناير) مفعل (مع استثناء وحيد ومصرح به لهاد التراكر).</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">تجميد Colab T4 pre-filter وأرشفة 7 beads ميتة، عزل مشاريع غير Rootation، والحفاظ على 4 طوارئ (شحن P1، Flow Veto، الرصيد، SSD) نشطة.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">14-day freeze active; 7 dead beads &amp; Colab T4 queued for archival in T1</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">البيزنس كيدخل 86.83 دولار فالنهار، وحنا مصاوبين 151 ملف HTML و13,961 ملف فـ scratch و72 توجيه و150 هاندوف مقابل 10 فيديوهات فقط مشحونة! هادي ما بقاتش شركة أفلييت، ولات وزارة التخطيط السوفياتية! والأسوأ أن الخطة القديمة بغات تمسح 11 تذكرة مرة واحدة وفيهم 4 طوارئ حية (منها شارجور P1 المحيد!). كنحبسو تصنيع الأدوات والـ Decks لمدة 14 يوم، كنقتلو خرافة Colab T4، وكنركزو 100% على شحن الفيديوهات اللي كتجيب الكاش.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">بيروقراطية 15:1: 208 سطر فـ decisions.tsv منها 150 HANDOFF (72.1%) مقابل 10 VERIFIED_SHIP (4.8%) فقط</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">151 ملف HTML (59 فـ warroom-viewer)، 13,961 ملف scratch (6.3 GB)، 1,877 ملف plans (7.2 GB)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">4 طوارئ حية وسط الـ 11 bead: شارجور P1 (84%)، Flow 24/8 veto، رصيد &lt;3.6 يوم، SSD 11.23%</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">استثناء رسمي وحيد من المؤسس: هاد الـ Mobile Decision Tracker فقط — و0 Decks جداد لمدة 14 يوم</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">حرق 15-20 ساعة/سيمانة فبناء داشبوردات وColab pipelines وهمية بينما المخزون خاوي وتيليفون P1 بلا شارجور.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">استرجاع 15-20 ساعة/سيمانة من التركيز (قيمة ~$1,500-$2,000/mo) + قانون Ship-Before-Deck + متابعة حقيقية للـ 4 طوارئ.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="D5-3A" data-status="PENDING" data-tier="T1_THIS_WEEK">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#17 · D5-3A</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T1 هاد السيمانة</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يحمي $2,605/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">تقرير صباحي CLI نصي من 10 سطور (0 توكن، 0 دايمون) بـ 3 مؤشرات نقية وسطر الكوارث</bdi></h2>
+        <p class="card-en" dir="ltr">Zero-Token 10-Line Plain-Text CLI Morning Receipt (3 Clean Dials + Black-Swan Line)</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">MODIFY</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم كشف 4 أخطاء حسابية فادحة فالداشبورد القديم (تضخيم ATC بـ +73% ومزج كليكات العالم مع أمريكا).</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">رفض نهائي لبطاقة HTML إضافية (D5-3B) والتحضير لبناء سكريبت CLI حتمي من 10 سطور.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">برمجة التقرير الصباحي بـ 3 Dials نظيفة (كليكات US حقيقية، صحة P1+P2/Flow/SSD، عمولة Levanta الحقيقية) + سطر 4 للكوارث (BuyBox، انتهاء 3 يناير، طعن P1).</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Queued for T1 deterministic 10-line CLI stdout receipt (D5-3B HTML killed)</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">التيليمتري القديمة كانت كتقسم الإضافات للسلة من أمازون (227) على كليكات Link-Router (849) بلاصت كليكات أمازون (1,538)، فخرجت لينا 26.74% ATC — يعني الأسطول كامل أحسن من أحسن صفحة فيه (صوفيا 18.26%)! هادا سحر ديال الإكسيل ماشي داتا! وزيد كيحسب المبيعات ضرب 1.50 بلا ما يشوف واش Levanta بصح خلصاتنا 150%. كنقتلو بطاقة HTML رقم 60 وكنديرو 10 سطور نصية نقية فـ CLI بـ 0 توكن كتعطيك الحقيقة فـ 20 ثانية.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">خطأ Dial 1: 47/2 (~24/يوم) كانت كليكات عالمية غير مفلترة مقابل ~18.2 كليك US حقيقي/يوم</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">خطأ Dial 3: قسمة 227 Lens ATC على 849 Link-Router clicks نفخت الـ ATC بـ +73% (26.74% مقابل الحقيقة)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">صفر قراءة لـ Levanta /earnings الحقيقية (مجرد sales_usd * 1.50 افتراضية)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">سطر 4 جديد للكوارث: BuyBox US + أيام انتهاء 3 يناير + حالة طعن Portfolio P1</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">قرارات مبنية على نسب تحويل منفوخة بـ +73% وعمى كامل على تخفيض العمولة أو انتهاء الروابط أو انقطاع الهواتف.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">كشف أي كارثة (عقوبة 60%، نفاد مخزون، انتهاء روابط) فأقل من 24 ساعة بـ 0 توكن و0 دايمون، يحمي $1,638-$2,605+/mo.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="NEW-04" data-status="PENDING" data-tier="T1_THIS_WEEK">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#18 · NEW-04</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T1 هاد السيمانة</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يحمي $1,638 +$400/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">قراءة أرباح Levanta الحقيقية (كشف هبوط العمولة تحت 140%) + فصل تتبع Shop Now عن Bio</bdi></h2>
+        <p class="card-en" dir="ltr">Scrape Real Levanta /earnings Payouts (Catch &lt;140% Cliff) + Separate Bio vs Shop Now Subtags</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">NET_NEW</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم كشف تصادم 9/9 حسابات على نفس aa_creativeid (خلط Bio مع Shop Now وDM) وغياب قراءة /earnings.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">مجدول فـ T1 مع تحديث sync_amazon_lens_to_s20fe.py وتحديثات Link-Router API.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">قراءة العمولة الفعلية من Levanta /earnings + إطلاق P0_COMMISSION_CLIFF_DETECTED تحت 140% + فصل subtags بين Shop Now وBio بـ 0 كليك.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Queued for T1 Lens sync &amp; Link-Router subtag separation</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">واش فراسك باللي الداشبورد ديالنا ما عارفش شحال خلصنا مصطفي بصح؟ هو غير كياخد رقم المبيعات وكيضربو فـ 1.50 فبايثون وكيزوقو بالأخضر! يعني لو طيح لينا العمولة لـ 60% البارح، الداشبورد كان غيبقى يكذب علينا شهور وحنا كنحتافلو بفلوس ما كايناش! وزيد عليها 9/9 صفحات جامعين Bio وShop Now فنفس التاغ بحال إلا مخلط كاشير الصباح مع العشية. من هاد السيمانة: كنقراو الفلوس الحقيقية من /earnings وكنفصلو كل زر بوحدو.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">sync_amazon_lens_to_s20fe.py يضرب المبيعات × 1.50 افتراضياً دون قراءة صفحة Levanta /earnings</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">9/9 حسابات فيسبوك تخلط Bio وShop Now وDM تحت نفس aa_creativeid</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">فارق النقاء: Shop Now (98.3% US) مقابل Bio النصي (77.6% US) — يستحيل قياس EPC كل واحد بلا فصل</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">إنذار آلي جديد: P0_COMMISSION_CLIFF_DETECTED إذا هبط معدل العمولة الفعلي تحت 140%</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">عمى تام على أي تخفيض مفاجئ من 150% لـ 60% (-$1,638/mo) واختلاط عوائد Shop Now مع Bio.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">محاسبة قابلة للمطابقة البنكية من Levanta /earnings + فصل دقيق لعوائد Shop Now (+$250-$550/mo تحسين EPC).</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="NEW-05" data-status="PENDING" data-tier="T1_THIS_WEEK">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#19 · NEW-05</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T1 هاد السيمانة</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 +$800-$1,800/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">تطهير الـ Bandit المسموم (حيد دينيس من الرتبة #2 وفك ماريسول) + تصحيح بوابات Gate 1-2-3</bdi></h2>
+        <p class="card-en" dir="ltr">De-Poison Page Bandit (Kill Denise #2 Bug, Unfreeze Marisol) + Rewire Hook Bandit &amp; Gate Cutoffs</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">NET_NEW</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم كشف 3 سموم إحصائية: دينيس (0 كليك) مصنفة #2 فوق إيلينا وهيكتور، و48/58 هوك عندهم 0 مبيعات للأبد، وبوابة Gate بنسبة رفض كاذب 94.8%.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">مخطط باتش حتمي صغير (~25 سطر) فـ T1 مع 0 دايمونات إضافية.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">ضرب مكافأة P4 بـ 0.50x، تصفير أي صفحة فيها bio_bleed، فك ماريسول، تحويل Hook Bandit لإشارات Meta الحقيقية (Hold+Watch+Comments)، وتعديل Gate لـ 80% قوة إحصائية.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Queued for T1 ~25-line deterministic bandit &amp; es75_gates calibration</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">اجي نضحكو شوية على الذكاء الاصطناعي ديالنا: الـ Page Bandit مصنف صفحة دينيس — اللي عندها 0 كليك و0 دولار وBio مهرس وكنقسمو فيها النص مع الشريك — فالرتبة #2 فالأستول كامل فوق إيلينا وهيكتور المملوكين 100%! علاش؟ حيت حاط ليها Prior وهمي ديال 220 دولار! وماريسول مبلوكيا بـ 0%، و48/58 هوك ما عمرهم غيتعلمو حيت الـ Bio مشترك! وزيد بوابة Gate كترفض حتى صوفيا راسها بنسبة 94.8%! 25 سطر ديال الماث النقي كيرجعو العقل للسيستيم.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">live_reach_bandit_latest.json (05:22Z): page::denise (0 US clicks, 50/50, broken bio) مصنفة #2 فالأستول!</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">ماريسول (1 مبيعة ناضجة، 35.6% نية شراء) مجمدة بـ 0.0% رغم تحريرها فـ Wave 10V</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">hq5_hook_bandit: 48/58 ريل (&gt;=72h، 1.15M مشاهدة) بـ amr_1to1_matched_count==0 بسبب رابط Bio المشترك</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">بوابات es75_gates الحالية تعطي نسبة رفض كاذب (Type II) تبلغ 94.8% حتى على أرقام صوفيا الحقيقية (35.7% Hold)</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">الـ Bandit كيدفع الترافيك لصفحة خاسرة بـ Bio مهرس وكيخنق ماريسول وإيلينا وهيكتور، والـ Hook Bandit أعمى ما كيتعلم والو.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">توزيع ذكي على Owned ES (إيلينا/هيكتور/ماريسول)، تعلم يومي للهوكات من إشارات Meta، وبوابات بـ 80% دقة = +$800 إلى +$1,800/30d.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="NEW-08" data-status="PENDING" data-tier="T1_THIS_WEEK">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#20 · NEW-08</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T1 هاد السيمانة</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يحمي $5.2K-$80K Escrow</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">درع الامتثال القانوني (FTC + FDA + Meta AI + Amazon Associate) لحماية فلوس Net-60 المحجوزة</bdi></h2>
+        <p class="card-en" dir="ltr">FTC 16 CFR 255, FDA DSHEA, Meta AI-Label &amp; Amazon Associates Net-60 Escrow Compliance Shield</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ1+HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">NET_NEW</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">التدقيق كشف غياب تصريح Amazon Associate من الـ Bios، ودفن #ad فالحرف 206 (تحت طية 110)، وادعاءات طبية/شخصية خطيرة.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">مجدول فـ T1 مع تحديث الـ Bios (D3-1A) وقوالب الكابشن وLinter السكريبتات.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">إضافة &#x27;Comisionista de Amazon&#x27; فجميع الـ Bios، طليع #ad/#publicidad فوق الحرف 110، تفعيل Meta AI Info toggle، ومنع الادعاءات الطبية وخطأ &#x27;حبة واحدة&#x27;.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Queued for T1 bio sync, caption template update &amp; station_arch_linter hardening</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">أمازون ما كتخلصكش نهار كتبيع — كتشد ليك الفلوس 60 حتى 90 يوم فـ Escrow! اليوم عندك ~$5,200 معلقة، وملي غتوصل لـ $40K/mo غيكون عندك $80,000+ فذمة أمازون! إلا لقاوك خارق البند 5 (ما كاتبش Comisionista de Amazon فالـ Bio) ولا دافن #ad تحت &#x27;See more&#x27; ولا شخصيات AI كتكذب وتقول &#x27;كناكلها وكتهضم ليا المعدة&#x27;، كيسدو الحساب وياخدو الـ $80,000 بصحتهم! هاد الدرع كيكلف 0 دولار وكيحمي الكاش كامل.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">غياب نص &#x27;Comisionista de Amazon / Amazon Associate&#x27; من الـ Bios (مخالفة Amazon Operating Agreement Sec. 5)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">وسم #ad مدفون عند الحرف ~206 (تحت عتبة 110 حرف ديال &#x27;...See more&#x27; = مخالفة FTC حتى $51,744)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">شخصيات Veo-3 تصرح بتناول شخصي وتأثير على المعدة + خطأ الجرعة (&#x27;una sola gomita&#x27; مقابل 2 حبات)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">الفلوس المعرضة للمصادرة: ~$5,200 حالياً، وتصل $80,000+ عند سرعة $40K/mo (بسبب Amazon Net-60)</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">ثغرات FTC وAmazon Associates وFDA مفتوحة قد تؤدي لإغلاق الحساب ومصادرة 60-90 يوم من الأرباح المتراكمة.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">امتثال كامل بـ $0 (تصريح Bio، #ad فوق الطية، Meta AI Info، ولغة عادات حسية نظيفة) يحمي 100% من أرباح Net-60.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-red" data-id="D4-1A" data-status="RED_GATE" data-tier="T2_DEC29_JAN25">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#21 · D4-1A</span>
+            <span class="status-pill st-red">🚨 قرار أحمر</span>
+            <span class="tier-pill">T2 دجنبر-يناير</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يحفظ $1.4K + يفتح $4.5K/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">🚨 قرار أحمر (شراء الهاردوير): $0 اليوم، P1+P2 لموسم يناير، وPod #2 فقط بشروط 4 + كاش Net-60</bdi></h2>
+        <p class="card-en" dir="ltr">$0 Hardware Today -&gt; P1+P2 Sole Engine Dec 26–Jan 15 -&gt; Stage 2 Pod #2 Only on 4 Binary Covenants</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">FOUNDER_MANUAL</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">MODIFY</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">إجماع 8/8 شركات على قتل شراء تيليفون #5 اليوم (D4-1B) والتركيز على استغلال P1+P2 المستغلين غير بـ 4.3%.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">مقفل بـ Red-Gate صارم: لا صرف على هواتف جديدة حتى تتحقق البوابات الأربع بعد 30 دجنبر.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">إثبات &gt;=2 صفحات غير صوفيا (&gt;=0.5 طلب/يوم لـ 7 أيام) + 14 يوم بلا انقطاع SSH + SOP العزل + وجود $1,390 + 90 يوم Opex كاش فالبنك (Net-60).</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Red-Gate locked post-Dec 30 pending 4 binary multi-persona/SRE/Net-60 covenants</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">بغيتي تشري تيليفونات جداد اليوم وحنا مستغلين غير 4.3% من الطاقة ديال P1 وP2 اللي ديجا مخلصين! وزيد عليها حسابات التقويم: إلا شريتي تيليفون اليوم مع التوصيل والـ Warmup ديال 14 يوم، ما غيبداش الخدمة حتى 15-20 يناير — يعني فاتو موسم 1-15 يناير كامل! بحال إلا شريتي مظلة نهار كتكمل الشتا! خليك فـ $0 اليوم، اعصر P1+P2 مزيان، وملي P2 يجيب المبيعات والفلوس يدخلو للبنك (ماشي غير فالشاشة ديال أمازون)، ديك الساعة نشريو Pod #2 ناضي.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">استغلال P1+P2 الحالي = 4.3% فقط من الطاقة ($2,604.87/30d مقابل $11,982.60/30d سقف 1 طلب/يوم)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">36/39 طلب على صوفيا و3 طلبات فقط على الـ 5 صفحات الأخرى (0.02 طلب/صفحة/يوم)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">شراء اليوم = 3-5 أيام شحن + 10-14 يوم Warmup -&gt; جاهز 15-20 يناير (0% مساهمة فذروة 1-15 يناير)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">4 شروط ثنائية لـ Stage 2: صفحتان غير صوفيا (&gt;=0.5 طلب/يوم) + 14 يوم SRE + Isolation SOP + كاش Net-60 بالبنك</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">حرق $500-$1,390 كاش مبكر على هواتف ما غتلحقش ذروة 1-15 يناير وتكرار نفس مشاكل العزل والانقطاع.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">حفظ $500-$1,390 اليوم، استخراج +$1,800 إلى +$4,500/mo من P1+P2 الموجودين، وشراء Pod #2 فقط بكاش صافي ومثبت.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="D4-2B" data-status="PENDING" data-tier="T2_DEC29_JAN25">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#22 · D4-2B</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T2 دجنبر-يناير</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يحمي $35,953/yr</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">إغلاق نظيف لـ P4 الشريك يوم 4 يناير (إلا تنازل بـ $0 لـ &gt;=85-100% Owned ES) وتعويضو بمملوك</bdi></h2>
+        <p class="card-en" dir="ltr">Clean Jan 4 Sunset of Partner P4 (Unless 0-Cash Transfer to &gt;=85–100% Owned ES)</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ1+HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">SWAP_TO_B</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تصويت 6/6 شركات برفض دفع كراء شهري أو التنازل عن 20%-50% مدى الحياة على تيليفون ثمنو $220.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">P4 محبوس فـ &lt;=10% بلا كريديات جديدة (D1-3B) حتى اختبار 4 يناير (T&gt;=72h بعد إصلاح Bio دينيس).</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">يوم 4 يناير: إلا كان P4 تحت 15 US Bio clicks أو 0 طلبات ناضجة (وما تنازلش الشريك بـ $0)، إغلاق ودي لـ P4 وتحويل كل الموارد لـ Owned ES.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Scheduled for Gate 3b (Jan 4, T&gt;=72h post Denise $0 bio fix)</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">شوف الحسابات ديال الشراكة اللي كتضحك: تيليفون أندرويد كيدير 220 دولار (كتخلصو بـ 3.76 طلبات فـ Owned ES!). ولكن شراكة 50/50 كتاخد منك -$35,953 فالعام للتيليفون الواحد (وحتى لو فاوضتيه لـ 20% كتخسر -$14,381 فالعام) — وعلى تيليفون جاب 0 دولار ودار 12 عطب تقني! علاش غتضيع 10 ساعات فالمفاوضات ولا تخلص كراء شهري؟ يوم 4 يناير إلا ما دار والو، كنشكروه بأدب، كنطفيو P4، وكنرجعو الـ USB والطاقة لـ 100% Owned ES.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">ضريبة الشريك 50/50 = -$33.29/طلب = -$35,953.20/سنة للتيليفون (وحتى 20% = -$14,381/سنة)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">سعر هاتف أندرويد مملوك 100% = ~$220 فقط (استرداد التكلفة فـ 3.76 طلب Owned ES)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">P4 سجل $0.00 مبيعات، 0 US clicks، و12/76 حادثة SRE واستحوذ على منفذ USB الوحيد بالماك</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">شرط 4 يناير (T&gt;=72h): &lt;15 US Bio clicks أو 0 طلبات -&gt; Sunset نظيف (حظر أي كراء شهري ثابت)</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">نزيف تفاوضي وإداري وخسارة دائمة ديال 20%-50% من الهامش (-$14.4K إلى -$36K/سنة) + إشغال الموارد بـ 0 دولار.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">توفير +$2,996/mo (+$35,953/yr) هامش صافي لكل هاتف مملوك بديل، وتحرير 1.8 GB وميناء USB لـ Owned ES.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="NEW-09" data-status="PENDING" data-tier="T2_DEC29_JAN25">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#23 · NEW-09</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T2 دجنبر-يناير</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 +$1,000-$2,200/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">رفع سلة الشراء لـ $48-$50 (روتينة 60 يوم / قرعتين) + إنقاذ ريلز 508K+ بكومونتير مثبت (بلا تعديل كابشن)</bdi></h2>
+        <p class="card-en" dir="ltr">Q1 Multi-Bottle AOV Recovery ($39.99 -&gt; $48–$50) + Zero-Edit Pinned Bio Rescue on 508K+ Viral Reels</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ1+HQ2</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">NET_NEW</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم كشف هبوط AOV بـ -12% ($45.44 -&gt; $39.99 = -$8.18 عمولة/طلب) ووجود 5,717+ كومونتير ميتين على ريلز 508K+.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">مؤجل لما بعد قبول طعن Portfolio P1 (للتعليق المثبت اليدوي) ومندمج فسكريبتات Q1 [B].</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">تثبيت كومونتير واحد يدوياً على كل ريل فايرال (&gt;20K) كيوجه لـ Shop Now/Bio بلا لمس الكابشن القديم + إدماج عرض &#x27;قرعتين / 60 يوم&#x27; فسكريبتات يناير.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Queued for post-P1 appeal manual pins + Q1 [B] multi-bottle scripts</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">متوسط الطلب هبط من 45.44 دولار لـ 39.99 دولار فالسيمانة الأخيرة — يعني خسرنا 8.18 دولار صافي فكل طلب غير حيت وقفنا نهضرو على 2 قرعات! وفنفس الوقت عندنا ريلز ديال صوفيا فايتين 508 ألف مشاهدة و5,717 كومونتير فيهم &#x27;Comenta PRECIO&#x27; القديمة والناس كيتسناو الجواب فالـ DM الميت! بلا ما نلمسو الكابشن القديم باش ما نقتلوش الفايرال، غير كومونتير واحد مثبت يدوياً بعد الطعن + روتينة &#x27;60 يوم / قرعتين&#x27; فيناير كتجيب +$1,000-$2,200/mo فابور.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">هبوط AOV بـ -12.0%: من $45.44 (23 يوم السابقة) إلى $39.99 (آخر 7 أيام) = خسارة -$8.18 عمولة/طلب</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">ريلز صوفيا الفايرال (30 نونبر - 2 دجنبر): 508K+ مشاهدة و5,717+ كومونتير بمقبرة &#x27;Comenta PRECIO&#x27;</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">حظر تعديل الكابشن القديم: فقط كومونتير منشئ مثبت (Pinned) يدوياً بعد قبول طعن Portfolio P1</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">هدف AOV فيناير: $48-$50 عبر عرض &#x27;rutina completa de 60 días / 2 frascos&#x27; ورفع EPC من $3.07 لـ $3.85+</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">عمولة أقل بـ -$8.18 لكل طلب، و508K+ مشاهدة فايرال كتمشي للـ DM الميت بلا مبيعات.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">+$1,000 إلى +$2,200/mo فيناير (+$10,000/mo فـ Stage 3) بـ $0 ترافيك، وتحسين ربحية Rootation باش ما ينقصوش العمولة.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="NEW-10" data-status="PENDING" data-tier="T2_DEC29_JAN25">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#24 · NEW-10</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T2 دجنبر-يناير</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 يؤمن $15K-$40K+/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">تأهيل &gt;=2 منتوجات احتياطية (Backup ASINs) + قانون خزينة Net-60 (لا صرف إلا بالكاش الصافي بالبنك)</bdi></h2>
+        <p class="card-en" dir="ltr">Pre-Qualify &gt;=2 Backup Creator Connections ASINs + Enforce Amazon Net-60 Cleared-Cash Escrow Law</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">FOUNDER_MANUAL</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">NET_NEW</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم إثبات مخاطرة المورد الواحد (100% على Rootation حيث هامشهم سلبي ~-$35/-$39 للقرعة) وفجوة كاش Net-60 ($8.5K-$40.2K).</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">شرط إلزامي قبل 15 يناير وبوابة قاسية قبل الهاتف #7+.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">تأهيل &gt;=2 منتوجات صحية US Hispanic (&gt;=100% عمولة ومخزون FBA قوي بحال Magnesium/ACV) بقوالب [B]/[C] جاهزة + إلزام 100% Capex + 90d Opex كاش بالبنك.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Target pre-Jan 15; hard gate required before Phone #7+ (Stage 3)</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">شوف الواقع بلا عاطفة: 100% من الرزق ديالنا معلق بقرعة واحدة (Rootation) وبإنسان واحد (مصطفي)، وكل قرعة كيبيعها لينا بـ 150% عمولة كيدير فيها هامش سلبي (-35 دولار)! ومصطفي ديجا بدل التسعيرة بإنذار 3 أيام فنونبر! يعني إلا قرر يحبس 150% غدا ولا تقاضات ليه السلعة، البيزنس كينزل لـ 0 دولار في ليلة واحدة! وزيد عليها الكاش ديال أمازون كيجي بعد 60-90 يوم. قبل 15 يناير كنوجدو 2 منتوجات احتياطية (والهوكات [A] اللي بلا قرعة كتقلب فـ 24 ساعة!)، وما كنصرفوش حتى يكون الكاش فالبنك.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">تركز 100% (19/19 رابط نشط) على ASIN واحد ومعلن واحد (سبق له تعديل العمولة بإنذار 3 أيام فنونبر)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">العمولة 150% + رسوم FBA تترك للمعلن ~-$35 إلى -$39 هامش أولي للقرعة الواحدة (خطر تخفيض دائم)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">فجوة Amazon Net-60 (60-90 يوم للتحويل البنكي): تخلق حفرة سيولة بين $17.3K (عند $40K/mo) و$40.2K (عند $100K/mo)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">قانون الحماية: &gt;=2 Backup ASINs (&gt;=100% عمولة) + قابلية تحويل هوكات [A] الخالية من القرعة فـ &lt;24 ساعة</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">خطر انهيار فوري بنسبة 60%-100% إلا وقف مصطفي العرض أو نفد المخزون، وخطر إفلاس سيولة أثناء التوسع قبل وصول تحويلات Net-60.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">تأمين مسار $15K-$40K+/mo بمنتوجين احتياطيين جاهزين للتحويل فـ 24 ساعة + قانون خزينة يمنع الإفلاس التوسعي تماماً.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="d-card st-pend" data-id="D4-3A" data-status="PENDING" data-tier="T3_FEB_PLUS">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="id-badge num-ltr" dir="ltr">#25 · D4-3A</span>
+            <span class="status-pill st-pend">⏳ باقي</span>
+            <span class="tier-pill">T3 فبراير+</span>
+          </div>
+          <div class="impact-pill"><bdi dir="auto">💰 مسار آمن لـ $40K+/mo</bdi></div>
+        </div>
+
+        <h2 class="card-title"><bdi dir="auto">قتل هجوم +5 هواتف فيناير -&gt; هندسة Pod #2 الكاملة ($1,390 مع Mini-PC عند الهاتف #5) والتوسع لـ $40K+</bdi></h2>
+        <p class="card-en" dir="ltr">Kill Jan +5 Blitz -&gt; Loaded 4-Phone Pod #2 ($1,390 w/ Mini-PC at Phone #5) + Multi-ASIN Scale to $40K+</p>
+
+        <div class="meta-row">
+          <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">FOUNDER_MANUAL</span></span>
+          <span class="meta-chip num-ltr" dir="ltr">MODIFY</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+        </div>
+
+        <div class="progress-lines">
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم تفنيد رياضيات السلم الوهمي فـ Deck #4 ($250/هاتف و7 هواتف على ماك واحد بـ 18GB RAM و0% Ban و0 يوم Net-60).</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">مقفل لـ T3 (فبراير 2027+) حتى يثبت الأسطول المملوك &gt;=$8K-$10K/30d على &gt;=3 شخصيات ES.</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">اعتماد معيار CFO Loaded Pod ($1,390 يشمل Mini-PC + USB PD Hub + UPS + $830/mo Opex يشمل 27.5% احتياطي Ban) + حد &lt;=40-50% لأي ASIN فوق 12 حساب.</bdi></div>
+        </div>
+
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Locked for T3 (Feb 2027+) once owned fleet proves &gt;=$8K-$10K/30d &amp; Multi-ASIN gate passes</bdi></div>
+
+        <div class="deep-stack">
+          <details class="deep-box deep-ck">
+            <summary class="deep-sum">
+              <span>🎤 شرح Louis C.K. <span class="num-ltr" dir="ltr">(//RAW //CK)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ck-content">
+              <p><bdi dir="auto">الورقة ديال Deck #4 كانت كتحسب $250 للهاتف و$30 شهرياً، و7 هواتف راكبين على ماك واحد فيه 18 جيجا رام، و0% حظر، وFlow واحد كيغذي 58 شخصية! هادي ماشي خطة CFO، هادي لعبة SimCity! الحقيقة: الماك كيتخنق فوق 4 هواتف (خاص Mini-PC عند الهاتف #5)، واشتراك Flow واحد حده 18-25 شخصية، وكاين احتياطي حظر 27.5%، وNet-60 كيطلب كاش حقيقي. كنقتلو تهور +5 هواتف فيناير، وملي نوصلو $8K-$10K/mo كنطلعو لـ $40K+ بـ Pods معزولين بحال الدبابات.</bdi></p>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ev">
+            <summary class="deep-sum">
+              <span>🧾 الأدلة و الأرقام <span class="num-ltr" dir="ltr">(Evidence &amp; Receipts)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content">
+              <ul class="ev-list">
+                <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">تصحيح CFO: تكلفة Pod كامل (4 هواتف) = $1,390 Capex ($880 هواتف + $260 Mini-PC + $100 PD Hub + $150 SSD/UPS) و$830/mo Opex</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">سقف الماك (18 GiB RAM، 51.85 GiB SSD) = &lt;=4 هواتف بأمان (ضرورة Mini-PC عند الهاتف #5 وليس #8)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">طاقة Flow Ultra الواقعية = 18-25 شخصية نشطة فقط (وليس 58.3)، مع Law C SHA-256 caching</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">بوابة Multi-ASIN إجبارية عند الهاتف #7+: ممنوع أي منتوج واحد يفوت 40%-50% فوق 12 حساب</bdi></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="deep-box deep-ba">
+            <summary class="deep-sum">
+              <span>⚔️ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span> ⬅️ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="deep-content ba-grid">
+              <div class="ba-card ba-before">
+                <div class="ba-label">❌ قبل القرار <span class="num-ltr" dir="ltr">(BEFORE)</span></div>
+                <p><bdi dir="auto">مغامرة توسيع خطية وهمية بـ 4.2x نقص فـ Capex و9.8x نقص فـ Opex = اختناق الماك + حظر متسلسل + فجوة كاش $17.3K-$40.2K.</bdi></p>
+              </div>
+              <div class="ba-card ba-after">
+                <div class="ba-label">✅ من ورا القرار <span class="num-ltr" dir="ltr">(AFTER)</span></div>
+                <p><bdi dir="auto">هندسة Pods حقيقية معزولة (100% ممولة بكاش Net-60) تحمي $17.3K-$40.2K سيولة وتفتح طريق آمن ومستدام لـ $40K-$100K/mo.</bdi></p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <div class="empty-state" id="empty-state">ما كاين حتى قرار فهاد الفلتر دابا. جرب تبدل الفلتر الفوق.</div>
+
+    <footer class="site-footer">
+      🔒 Public Sanitized View · <span class="num-ltr" dir="ltr">$0.00</span> Hosting · <span class="num-ltr" dir="ltr">0</span> Secrets · <span class="num-ltr" dir="ltr">0</span> Affiliate Links<br />
+      Sync UTC: <span class="num-ltr" dir="ltr">2026-12-23T07:15:00Z</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var activeStatus = 'ALL';
+      var activeTier = 'ALL';
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.d-card'));
+      var statusTabs = Array.prototype.slice.call(document.querySelectorAll('[data-filter-status]'));
+      var tierChips = Array.prototype.slice.call(document.querySelectorAll('[data-filter-tier]'));
+      var jumpBtns = Array.prototype.slice.call(document.querySelectorAll('[data-jump-status]'));
+      var countEl = document.getElementById('visible-count');
+      var emptyEl = document.getElementById('empty-state');
+      var toggleBtn = document.getElementById('toggle-all-deep');
+      var total = cards.length;
+
+      function applyFilters() {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var okS = activeStatus === 'ALL' || card.getAttribute('data-status') === activeStatus;
+          var okT = activeTier === 'ALL' || card.getAttribute('data-tier') === activeTier;
+          if (okS && okT) {
+            card.classList.remove('is-hidden');
+            shown += 1;
+          } else {
+            card.classList.add('is-hidden');
+          }
+        });
+        statusTabs.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-filter-status') === activeStatus);
+        });
+        tierChips.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-filter-tier') === activeTier);
+        });
+        if (countEl) {
+          countEl.innerHTML = 'معروض: <span class="num-ltr" dir="ltr">' + shown + ' / ' + total + '</span> قرار';
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-visible', shown === 0);
+        }
+      }
+
+      statusTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeStatus = btn.getAttribute('data-filter-status') || 'ALL';
+          applyFilters();
+        });
+      });
+
+      jumpBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-jump-status') || 'ALL';
+          activeStatus = (activeStatus === target) ? 'ALL' : target;
+          activeTier = 'ALL';
+          applyFilters();
+          var dock = document.querySelector('.filter-dock');
+          if (dock && dock.scrollIntoView) {
+            dock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      tierChips.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTier = btn.getAttribute('data-filter-tier') || 'ALL';
+          applyFilters();
+        });
+      });
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          var isExp = toggleBtn.getAttribute('data-expanded') === 'true';
+          var nextExp = !isExp;
+          var boxes = document.querySelectorAll('.d-card:not(.is-hidden) .deep-box');
+          Array.prototype.forEach.call(boxes, function (el) {
+            el.open = nextExp;
+          });
+          toggleBtn.setAttribute('data-expanded', nextExp ? 'true' : 'false');
+          toggleBtn.textContent = nextExp ? '📁 سد الشرح كامل' : '📂 فتح الشرح كامل';
+        });
+      }
+
+      var STORE_KEY = 'station_v3_fm_checks_v1';
+      var saved = {};
+      try {
+        saved = JSON.parse(window.localStorage.getItem(STORE_KEY) || '{}') || {};
+      } catch (e) {
+        saved = {};
+      }
+      var checks = document.querySelectorAll('.fm-check');
+      Array.prototype.forEach.call(checks, function (chk) {
+        var id = chk.getAttribute('data-fm-id');
+        if (saved[id]) {
+          chk.checked = true;
+          if (chk.closest) {
+            var row = chk.closest('.fm-item');
+            if (row) row.classList.add('is-checked');
+          }
+        }
+        chk.addEventListener('change', function () {
+          saved[id] = !!chk.checked;
+          if (chk.closest) {
+            var row = chk.closest('.fm-item');
+            if (row) row.classList.toggle('is-checked', !!chk.checked);
+          }
+          try {
+            window.localStorage.setItem(STORE_KEY, JSON.stringify(saved));
+          } catch (e) {}
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
