@@ -618,6 +618,8 @@
       color: #e2e8f0;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
       padding-top: 9px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .ck-content p {
@@ -645,11 +647,20 @@
       border-radius: 4px;
       font-size: 13px;
       line-height: 1.48;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .ev-chip bdi {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .ev-dot {
       color: var(--cyan-bright);
       font-weight: 900;
+      flex-shrink: 0;
     }
 
     .ba-grid {
@@ -668,6 +679,9 @@
       border-radius: 5px;
       padding: 9px 10px;
       border: 2px solid;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .ba-card p {
@@ -727,27 +741,27 @@
     <section class="hero" aria-label="ملخص التقدم">
       <div class="hero-top">
         <span class="brand-tag">⚡ STATION v3 · LIVE TRACKER</span>
-        <span class="sync-tag">آخر تحديث: <span class="num-ltr" dir="ltr">2026-12-23T07:15:00Z</span></span>
+        <span class="sync-tag">آخر تحديث: <span class="num-ltr" dir="ltr">2026-12-23T07:32:40Z</span></span>
       </div>
       <h1>Station v3 — لوحة تتبع القرارات الـ 25</h1>
       <div class="progress-header">
-        <div class="progress-big"><span class="num-ltr" dir="ltr">0 / 25</span> سالينا</div>
-        <div class="progress-sub"><span class="num-ltr" dir="ltr">0.0%</span> مكتمل · <span class="num-ltr" dir="ltr">9</span> خدامين</div>
+        <div class="progress-big"><span class="num-ltr" dir="ltr">3 / 25</span> سالينا</div>
+        <div class="progress-sub"><span class="num-ltr" dir="ltr">12.0%</span> مكتمل · <span class="num-ltr" dir="ltr">6</span> خدامين</div>
       </div>
-      <div class="seg-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="25">
-        <div class="seg-done" style="width: 0.0%"></div>
-        <div class="seg-prog" style="width: 36.0%"></div>
+      <div class="seg-bar" role="progressbar" aria-valuenow="3" aria-valuemin="0" aria-valuemax="25">
+        <div class="seg-done" style="width: 12.0%"></div>
+        <div class="seg-prog" style="width: 24.0%"></div>
         <div class="seg-red" style="width: 8.0%"></div>
         <div class="seg-pend" style="width: 56.0%"></div>
         <div class="seg-kill" style="width: 0.0%"></div>
       </div>
       <div class="kpi-grid">
         <button type="button" class="kpi-pill kpi-done" data-jump-status="DONE">
-          <span class="kpi-num num-ltr" dir="ltr">0</span>
+          <span class="kpi-num num-ltr" dir="ltr">3</span>
           <span class="kpi-lbl">✅ سالينا</span>
         </button>
         <button type="button" class="kpi-pill kpi-prog" data-jump-status="IN_PROGRESS">
-          <span class="kpi-num num-ltr" dir="ltr">9</span>
+          <span class="kpi-num num-ltr" dir="ltr">6</span>
           <span class="kpi-lbl">⚡ خدامين عليه</span>
         </button>
         <button type="button" class="kpi-pill kpi-pend" data-jump-status="PENDING">
@@ -824,8 +838,8 @@
     <nav class="filter-dock" aria-label="تصفية القرارات">
       <div class="tab-row" role="tablist">
         <button type="button" class="f-tab active" data-filter-status="ALL">الكل <span class="num-ltr" dir="ltr">(25)</span></button>
-        <button type="button" class="f-tab" data-filter-status="DONE">✅ سالينا <span class="num-ltr" dir="ltr">(0)</span></button>
-        <button type="button" class="f-tab" data-filter-status="IN_PROGRESS">⚡ خدامين <span class="num-ltr" dir="ltr">(9)</span></button>
+        <button type="button" class="f-tab" data-filter-status="DONE">✅ سالينا <span class="num-ltr" dir="ltr">(3)</span></button>
+        <button type="button" class="f-tab" data-filter-status="IN_PROGRESS">⚡ خدامين <span class="num-ltr" dir="ltr">(6)</span></button>
         <button type="button" class="f-tab" data-filter-status="PENDING">⏳ باقي <span class="num-ltr" dir="ltr">(14)</span></button>
         <button type="button" class="f-tab" data-filter-status="RED_GATE">🚨 أحمر <span class="num-ltr" dir="ltr">(2)</span></button>
         
@@ -932,16 +946,16 @@
         <div class="meta-row">
           <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ1+HQ2</span></span>
           <span class="meta-chip num-ltr" dir="ltr">MODIFY</span>
-          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:32:00Z</span>
         </div>
 
         <div class="progress-lines">
-          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم جرد الـ 21 قنبلة موقوتة فـ MBS بالتفصيل (2 M36 + 19 روبوت ديال يناير).</bdi></div>
-          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">HQ #1 كيمسح الـ 9 ريلز روبوت على P2 وP4 + المؤسس كيحيد M36 صوفيا يدوياً قبل 15:30Z.</bdi></div>
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">جرد 21 قنبلة موقوتة + حذف P4 2/2 ديال يناير (grace + denise) وتأكد بالفحص المزدوج المستقل (0 صفوف Edge-TTS باقية فيناير على P4).</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">P4 مكتمل 2/2 ومؤكد PASS (Neon Verifier 602a7805)؛ باقي الـ 7 ريلز روبوت على P2 قيد الفحص عند HQ #1 + سحب المؤسس اليدوي لـ M36 صوفيا قبل 15:30Z.</bdi></div>
           <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">مسح الـ 10 ريلز روبوت ديال P1 قبل 5 يناير (delete_count==19) وفرض حاجز &gt;=10.5s قرعة فكل ريل جديد.</bdi></div>
         </div>
 
-        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">HQ1 deleting P2/P4 robot-TTS Jan slots; Founder manual pull for Sofia M36 pre-15:30Z</bdi></div>
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">P4 2/2 PASS (Neon Verifier 602a7805, 2026-12-23T07:27Z): scratch/p4_d3_2a_hard_delete_neon_verifier_receipt.json | P2 7 reels in HQ1 verification | P1 10 reels pre-Jan 5</bdi></div>
 
         <div class="deep-stack">
           <details class="deep-box deep-ck">
@@ -965,6 +979,7 @@
 <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">عقوبة 150% -&gt; 60% = خسارة -$39.94 لكل طلب (-$1,637.60/mo أساسي حتى -$6,000/mo فيناير)</bdi></li>
 <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">19 ريل روبوت مؤكد فـ MBS (10 على P1، 7 على P2، 2 على P4) مبرمجين لـ 10-15 يناير (delete_count=0)</bdi></li>
 <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">الأسطول عندو 0 مقاطع [B] بدقة 1080p اليوم، ورصيد صوفيا كيسالي غدا 24 دجنبر (1.34 يوم)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">تأكيد P4 2/2 PASS (Neon Verifier 602a7805): مسح ريلز Edge-TTS ديال grace وdenise فـ MBS (0 صفوف يناير 2027 باقية على P4) — scratch/p4_d3_2a_hard_delete_neon_verifier_receipt.json</bdi></li>
               </ul>
             </div>
           </details>
@@ -1129,11 +1144,11 @@
           </details>
         </div>
       </article>
-      <article class="d-card st-prog" data-id="D1-3B" data-status="IN_PROGRESS" data-tier="T0_TODAY">
+      <article class="d-card st-done" data-id="D1-3B" data-status="DONE" data-tier="T0_TODAY">
         <div class="card-top">
           <div class="card-badges">
             <span class="id-badge num-ltr" dir="ltr">#05 · D1-3B</span>
-            <span class="status-pill st-prog">⚡ خدامين عليه</span>
+            <span class="status-pill st-done">✅ سالينا</span>
             <span class="tier-pill">T0 اليوم</span>
           </div>
           <div class="impact-pill"><bdi dir="auto">💰 +$600-$1,500/mo</bdi></div>
@@ -1145,16 +1160,16 @@
         <div class="meta-row">
           <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ2</span></span>
           <span class="meta-chip num-ltr" dir="ltr">SWAP_TO_B</span>
-          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:32:00Z</span>
         </div>
 
         <div class="progress-lines">
-          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">إجماع 9/9 شركات خارجية على وقف نزيف 1,200 كريدي على تيليفون الشريك اللي دار 0 مبيعات.</bdi></div>
-          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">Wave 13B كيعدل خطة 29 دجنبر باش يهبط حصة P4 من 1,200 كريدي لـ 0 كريدي جديد.</bdi></div>
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم إعادة بناء خطة 29 دجنبر واعتمادها: 5,509 cr burn + 667 cr reserve = 6,176 cr تطابق تام، 24 cr Omni x4، و100% Owned ES مقابل 0 cr جديد لـ P4 EN (سقف &lt;=10%).</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">✅ مكتمل ومؤكد بالفيريفيكاسيون المستقل (Neon Verifier 1eb1edf1 — PASS).</bdi></div>
           <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">إصلاح Bio ديال دينيس بـ $0 قبل أي بوست، وتقييم P4 نهار 4 يناير على الزيارات والـ US Bio CTR فقط.</bdi></div>
         </div>
 
-        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Wave 13B refactoring build_dec29_anchor_burn_plan.py to 0 new cr on P4 EN</bdi></div>
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Neon Verifier 1eb1edf1 PASS (2026-12-23T07:24Z): scratch/wave13b_t0_burn_plan_refactor_verifier_receipt.json — 5,509+667=6,176 cr, 0 cr P4 EN, &lt;=10% cap</bdi></div>
 
         <div class="deep-stack">
           <details class="deep-box deep-ck">
@@ -1178,6 +1193,7 @@
 <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">هامش P4 الشريك = $33.28/طلب مقابل $66.57/طلب فـ Owned ES (الضعف 2x)</bdi></li>
 <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">P4 كان واخد 1,200/5,520 cr (21.74%) و33 كليك (28%) و50% من المبرمجين (12/24) وعندو 62 MP4 فالمخزون</bdi></li>
 <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">نزيف Bio دينيس (P0_BIO_BLEED): 132 زيارة -&gt; 0 كليك</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">تأكيد Neon Verifier 1eb1edf1 (PASS): 5,509+667=6,176 cr (diff=0)، 100% Owned ES / 0 cr P4 EN، وسقف P4 &lt;=10% مقفل (scratch/wave13b_t0_burn_plan_refactor_verifier_receipt.json)</bdi></li>
               </ul>
             </div>
           </details>
@@ -1200,11 +1216,11 @@
           </details>
         </div>
       </article>
-      <article class="d-card st-prog" data-id="NEW-01" data-status="IN_PROGRESS" data-tier="T0_TODAY">
+      <article class="d-card st-done" data-id="NEW-01" data-status="DONE" data-tier="T0_TODAY">
         <div class="card-top">
           <div class="card-badges">
             <span class="id-badge num-ltr" dir="ltr">#06 · NEW-01</span>
-            <span class="status-pill st-prog">⚡ خدامين عليه</span>
+            <span class="status-pill st-done">✅ سالينا</span>
             <span class="tier-pill">T0 اليوم</span>
           </div>
           <div class="impact-pill"><bdi dir="auto">💰 +$1,200-$2,660/mo</bdi></div>
@@ -1216,16 +1232,16 @@
         <div class="meta-row">
           <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ2</span></span>
           <span class="meta-chip num-ltr" dir="ltr">NET_NEW</span>
-          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:32:00Z</span>
         </div>
 
         <div class="progress-lines">
-          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم إثبات الباغ 2.0x مباشرة من كود clean_flow_single_clip.py (24 cr/take لـ 8 ثواني 720p وليس 48 cr).</bdi></div>
-          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">Wave 13B كيعاود بناء خطة 5,520 كريدي بنظام tournament_8s_x4 (96 cr = 4 تيكات) و&gt;=90% Owned ES.</bdi></div>
-          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">احترام تهدئة Veto (24/8)، تشغيل اختبار 2 كليبات (29 cr) لنطق &#x27;Rootation&#x27;، وتصحيح خطأ &#x27;una sola gomita&#x27; إلى &#x27;dos gomitas&#x27;.</bdi></div>
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم تصحيح تسعيرة Omni لـ 24 cr/take (96 cr x4 = 4 تيكات)، إصلاح جرعة ANC_DEC24_SOFIA_B_016 لـ &quot;dos gomitas&quot;، وتفعيل بوابة Stage-0 ديال 29 cr لنطق &quot;Rootation&quot; قبل جميع مهام [C] الـ 18.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">✅ مكتمل ومؤكد بالفيريفيكاسيون المستقل (Neon Verifier 1eb1edf1 — PASS).</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">تشغيل اختبار Stage-0 (29 cr) بعد انتهاء تهدئة Flow Veto، ثم متابعة خطة 24-28 دجنبر بـ 13 كليك/يوم آمنة.</bdi></div>
         </div>
 
-        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Wave 13B rewriting plans/dec29_5521cr_anchor_vault_burn_plan.json with 24cr x4 math</bdi></div>
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Neon Verifier 1eb1edf1 PASS (2026-12-23T07:24Z): scratch/wave13b_t0_burn_plan_refactor_verifier_receipt.json — 24cr Omni x4, Stage-0 29cr gate, dos gomitas</bdi></div>
 
         <div class="deep-stack">
           <details class="deep-box deep-ck">
@@ -1249,6 +1265,7 @@
 <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">حساب Google Ultra فحالة HQ3 CRITICAL_VETO (submits_today=24/8) و118 كليك كانت غتحرق الحساب ($199.99/mo)</bdi></li>
 <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">11/11 من تجارب Veo-Lite الخام عوجو نطق &#x27;Rootation&#x27; فـ Whisper ASR</bdi></li>
 <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">خطأ الجرعة فـ ANC_DEC24_SOFIA_B_016 (&#x27;una sola gomita&#x27; مقابل الجرعة الرسمية 2 حبات)</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">تأكيد Neon Verifier 1eb1edf1 (PASS): 24 cr/take (67 jobs, 262 takes), ANC_DEC24_SOFIA_B_016=&quot;dos gomitas&quot;, بوابة Stage-0 29 cr كتوقف 18/18 Bulk [C] (wave13b_t0_burn_plan_refactor_verifier_receipt.json)</bdi></li>
               </ul>
             </div>
           </details>
@@ -1342,11 +1359,11 @@
           </details>
         </div>
       </article>
-      <article class="d-card st-prog" data-id="NEW-06" data-status="IN_PROGRESS" data-tier="T0_TODAY">
+      <article class="d-card st-done" data-id="NEW-06" data-status="DONE" data-tier="T0_TODAY">
         <div class="card-top">
           <div class="card-badges">
             <span class="id-badge num-ltr" dir="ltr">#08 · NEW-06</span>
-            <span class="status-pill st-prog">⚡ خدامين عليه</span>
+            <span class="status-pill st-done">✅ سالينا</span>
             <span class="tier-pill">T0 اليوم</span>
           </div>
           <div class="impact-pill"><bdi dir="auto">💰 +$900-$2,100/mo</bdi></div>
@@ -1358,16 +1375,16 @@
         <div class="meta-row">
           <span class="meta-chip">👤 <span class="num-ltr" dir="ltr">HQ2</span></span>
           <span class="meta-chip num-ltr" dir="ltr">NET_NEW</span>
-          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:15:00Z</span>
+          <span class="meta-chip num-ltr" dir="ltr">🕒 2026-12-23T07:32:00Z</span>
         </div>
 
         <div class="progress-lines">
-          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">التدقيق كشف أن 68.8% من هوكات ES ما كتذكرش أمريكا حتى الثانية 19، وصوفيا ولوبيتا كيشاركو نفس الكوزينة.</bdi></div>
-          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">Wave 13B كيبني الـ Linter الآلي اللي كيرفض أي سكريبت ES ما فيهش إشارة أمريكية حصرية فالثواني 0-4.</bdi></div>
-          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">حظر كلمات &#x27;Costco/Walmart&#x27; (الموجودة فالمكسيك)، تفريق الكوزينات، وسقف &lt;=3 ريلز لكل زوج [B]+[C] فـ 30 يوم.</bdi></div>
+          <div class="p-line p-done"><span class="p-tag">✅ شنو سالينا:</span> <bdi dir="auto">تم تفعيل الـ Linter الآلي fail-closed بـ 0 مخالفات (67 jobs، 100% ES، 0 Costco/Walmart، 0 Maya) + فشل آمن لـ 14/14 اختبار سلبي عبر CLI + pytest 10/10 + replay_eval 55/55.</bdi></div>
+          <div class="p-line p-now"><span class="p-tag">⚡ فين واصلين:</span> <bdi dir="auto">✅ مكتمل ومؤكد بالفيريفيكاسيون المستقل (Neon Verifier 1eb1edf1 — PASS).</bdi></div>
+          <div class="p-line p-next"><span class="p-tag">⏭️ شنو باقي:</span> <bdi dir="auto">ربط الـ Linter بكل دفعات Flow الجديدة باش ما يدوز حتى هوك بلا مرساة أمريكية فالثواني 0-4.</bdi></div>
         </div>
 
-        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Wave 13B building scripts/hq2/lint_wave12d_us_anchor_and_uniqueness.py</bdi></div>
+        <div class="proof-bar"><span class="proof-k">🧾 Proof:</span> <bdi dir="auto">Neon Verifier 1eb1edf1 PASS (2026-12-23T07:24Z): scratch/wave13b_t0_burn_plan_refactor_verifier_receipt.json — linter 0 violations, 14/14 negative CLI PASS, pytest 10/10, replay_eval 55/55</bdi></div>
 
         <div class="deep-stack">
           <details class="deep-box deep-ck">
@@ -1391,6 +1408,7 @@
 <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">ضياع LATAM: 20.9% فالأستول كامل و44.95% على كارلوس بسباب إشارات Costco/Walmart المشتركة مع المكسيك</bdi></li>
 <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">تطابق صور الخلفية (نفس الكوزينة بين صوفيا ولوبيتا) وتكرار 80-85% من فريمات [B]+[C] بلا سقف</bdi></li>
 <li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">الهدف: سقف &lt;=3 استعمالات لكل [B]+[C] فـ 30 يوم لكل شخصية و0 مشاركة بين الشخصيات</bdi></li>
+<li class="ev-chip"><span class="ev-dot" aria-hidden="true">▪</span><bdi dir="auto">تأكيد Neon Verifier 1eb1edf1 (PASS): lint_wave12d_us_anchor_and_uniqueness.py = 0 violations، 14/14 negative CLI tests fail-closed، pytest 10/10، station_arch_linter=0، replay_eval=55/55</bdi></li>
               </ul>
             </div>
           </details>
@@ -2626,7 +2644,7 @@
 
     <footer class="site-footer">
       🔒 Public Sanitized View · <span class="num-ltr" dir="ltr">$0.00</span> Hosting · <span class="num-ltr" dir="ltr">0</span> Secrets · <span class="num-ltr" dir="ltr">0</span> Affiliate Links<br />
-      Sync UTC: <span class="num-ltr" dir="ltr">2026-12-23T07:15:00Z</span>
+      Sync UTC: <span class="num-ltr" dir="ltr">2026-12-23T07:32:40Z</span>
     </footer>
   </main>
 
